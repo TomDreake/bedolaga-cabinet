@@ -34,7 +34,7 @@ export default function PublicLanding() {
     <AsciiOceanBackground theme={light ? "light" : "dark"} />
     <div className="pl-grain" aria-hidden="true" />
     <header className="pl-topbar">
-      <a className="pl-logo" href="/" aria-label="mфn"><img src="/brand/mdpn-logo.png" alt="mфn" /></a>
+      <a className="pl-logo" href="/" aria-label="mфn"><img src="/brand/mdpn-logo.png" alt="" /><span className="pl-wordmark">mфn</span></a>
       <nav className="pl-nav" aria-label="Основная навигация"><a href="#about">О СЕРВИСЕ</a><a href="#system">ПРЕИМУЩЕСТВА</a><a href="#plans">ТАРИФЫ</a><a href="#start">ПОДКЛЮЧЕНИЕ</a></nav>
       <div className="pl-topbar-actions"><button type="button" className="pl-theme" onClick={toggleTheme} disabled={!canToggle} aria-label="Переключить тему">{light ? <MoonIcon className="pl-icon" /> : <SunIcon className="pl-icon" />}</button><a className="pl-login" href="/login">ACCOUNT <ArrowRightIcon className="pl-icon" /></a></div>
     </header>
