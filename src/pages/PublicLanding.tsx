@@ -6,6 +6,21 @@ import { ArrowRightIcon, GlobeIcon, LockIcon, MoonIcon, ServerIcon, SunIcon } fr
 import './public-landing.css';
 
 const LANDING_SLUG = import.meta.env.VITE_PUBLIC_LANDING_SLUG || 'mdpn';
+const features = [
+  { icon: LockIcon, title: 'Шифрование соединения', description: 'VPN создаёт защищённый канал между устройством и сервером, в том числе при подключении через общественные сети.' },
+  { icon: GlobeIcon, title: 'Маршрут через сервер', description: 'Ваш интернет-трафик проходит через VPN-инфраструктуру, а не напрямую через локальную сеть.' },
+  { icon: ServerIcon, title: 'Подключение устройств', description: 'Количество одновременных подключений и срок действия указаны в выбранном тарифе.' },
+];
+function periodLabel(days: number) {
+  if (days === 1) return '1 день';
+  if (days === 30) return '1 месяц';
+  if (days === 90) return '3 месяца';
+  if (days === 120) return '4 месяца';
+  if (days === 180) return '6 месяцев';
+  if (days === 270) return '9 месяцев';
+  if (days === 365) return '12 месяцев';
+  return `${days} дней`;
+}
 const KOI_GLYPHS = ' .,:;+=*xX#%@';
 function KoiBackground() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
