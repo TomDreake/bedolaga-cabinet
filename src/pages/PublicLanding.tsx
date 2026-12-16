@@ -34,7 +34,7 @@ export default function PublicLanding() {
   const configQuery = useQuery({ queryKey: ['public-landing-config', LANDING_SLUG], queryFn: () => landingApi.getConfig(LANDING_SLUG), retry: false, staleTime: 60_000 });
   const config = configQuery.data, tariffs = useMemo(() => config?.tariffs ?? [], [config]);
   const features = useMemo(() => config?.features ?? [], [config]);
-  const title = config?.title?.trim() || 'PRIVATE BY\nDESIGN.';
+  const title = config?.title?.trim() || 'MDPN';
   const subtitle = config?.subtitle?.trim() || 'Личное VPN-подключение. Ваш трафик — по защищённому маршруту. Без лишних действий и непонятных условий.';
   const viewGoalFired = useRef(false);
   useEffect(() => {
