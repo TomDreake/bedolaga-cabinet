@@ -744,8 +744,9 @@ export class AsciiRenderer {
   private updateKoi(t: number) {
     const W = this.width;
     const H = this.height;
-    const minSide = Math.min(W, H);
-    const L = clamp(minSide * 0.27, 112, 220);
+    // Keep the fish's physical size stable while mobile browser chrome
+    // expands and contracts the viewport; only its orbit follows the canvas.
+    const L = this.koi.length;
     const rx = Math.min(W * 0.31, 390);
     const ry = Math.min(H * 0.23, 205);
     const a = t * 0.17 - Math.PI / 2;
@@ -756,7 +757,6 @@ export class AsciiRenderer {
     const heading = Math.atan2(dy, dx);
     const seg = L / (SHARK_NODES - 1);
 
-    this.koi.length = L;
     this.koi.heading = heading;
     this.koi.speed = 42;
     this.koi.phase = t * 2.8;
