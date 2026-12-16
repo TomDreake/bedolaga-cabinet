@@ -6,62 +6,73 @@ import { ArrowRightIcon, GlobeIcon, LockIcon, MoonIcon, ServerIcon, SunIcon } fr
 import './public-landing.css';
 
 const LANDING_SLUG = import.meta.env.VITE_PUBLIC_LANDING_SLUG || 'mdpn';
-const RAMP = ' .,:;!+*abcdefghijklmnopqrstuvwxyz0123456789#$%&@';
-const features = [
-  { icon: LockIcon, title: 'Шифрование соединения', description: 'VPN создаёт защищённый канал между устройством и сервером, в том числе при подключении через общественные сети.' },
-  { icon: GlobeIcon, title: 'Маршрут через сервер', description: 'Ваш интернет-трафик проходит через VPN-инфраструктуру, а не напрямую через локальную сеть.' },
-  { icon: ServerIcon, title: 'Подключение устройств', description: 'Количество одновременных подключений и срок действия указаны в выбранном тарифе.' },
-];
-function periodLabel(days: number) {
-  if (days === 1) return '1 день';
-  if (days === 30) return '1 месяц';
-  if (days === 90) return '3 месяца';
-  if (days === 120) return '4 месяца';
-  if (days === 180) return '6 месяцев';
-  if (days === 270) return '9 месяцев';
-  if (days === 365) return '12 месяцев';
-  return `${days} дней`;
-}
-function AsciiField() {
+const KOI_GLYPHS = ' .,:;+=*xX#%@';
+function KoiBackground() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   useEffect(() => {
     const canvas = canvasRef.current;
     const ctx = canvas?.getContext('2d');
-    if (!canvas || !ctx) return;
+    const page = canvas?.parentElement;
+    if (!canvas || !ctx || !page) return;
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    let raf = 0, tick = 0, cols = 0, rows = 0;
-    const cw = 8, ch = 12;
+    let raf = 0, width = 0, height = 0, dpr = 1;
     const resize = () => {
-      const rect = canvas.getBoundingClientRect(), dpr = Math.min(window.devicePixelRatio || 1, 1.5);
-      cols = Math.floor(rect.width / cw); rows = Math.floor(rect.height / ch);
-      canvas.width = Math.floor(rect.width * dpr); canvas.height = Math.floor(rect.height * dpr);
+      width = page.clientWidth;
+      height = Math.max(page.scrollHeight, window.innerHeight);
+      dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      canvas.width = Math.floor(width * dpr);
+      canvas.height = Math.floor(height * dpr);
+      canvas.style.width = width + 'px';
+      canvas.style.height = height + 'px';
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     };
     resize();
-    const observer = new ResizeObserver(resize); observer.observe(canvas);
-    const draw = () => {
-      const rect = canvas.getBoundingClientRect(); ctx.clearRect(0, 0, rect.width, rect.height);
-      ctx.font = '9px "Kibernetyk Mono", monospace'; ctx.textBaseline = 'top';
-      const t = reduced ? .6 : tick * .018, cx = cols * (.5 + Math.sin(t * .17) * .025), cy = rows * .5;
-      for (let y = 0; y < rows; y++) for (let x = 0; x < cols; x++) {
-        const px = (x - cx) / Math.max(1, cols * .47), py = (y - cy) / Math.max(1, rows * .48);
-        const radius = Math.sqrt(px * px + py * py), angle = Math.atan2(py, px);
-        const spiral = Math.sin(radius * 28 - angle * 5 - t * 1.8);
-        const rings = Math.cos(radius * 45 + t * 1.1 + Math.sin(angle * 3) * 2);
-        const core = Math.max(0, 1 - radius * .9);
-        const edge = Math.exp(-Math.pow((radius - (.56 + .035 * Math.sin(angle * 5 - t))) * 13, 2));
-        const value = Math.max(0, Math.min(1, core * (.42 + spiral * .22 + rings * .12) + edge * .9));
-        if (value < .1) continue;
-        const glyph = RAMP[Math.min(RAMP.length - 1, Math.floor(value * (RAMP.length - 1)))];
-        ctx.fillStyle = `rgba(${Math.round(132 + value * 110)},${Math.round(118 + value * 116)},255,${.12 + value * .88})`;
-        ctx.fillText(glyph, x * cw, y * ch);
+    const observer = new ResizeObserver(resize);
+    observer.observe(page);
+    const fish = [
+      { y: .18, size: 1.05, speed: .00010, phase: 0, dir: 1 },
+      { y: .39, size: .78, speed: .000075, phase: 2.2, dir: -1 },
+      { y: .68, size: .92, speed: .000085, phase: 4.1, dir: 1 },
+      { y: .88, size: .68, speed: .00006, phase: 1.1, dir: -1 },
+    ];
+    const drawFish = (item: typeof fish[number], time: number) => {
+      const travel = ((time * item.speed + item.phase / 6.28) % 1);
+      const x = (item.dir > 0 ? -.18 + travel * 1.36 : 1.18 - travel * 1.36) * width;
+      const y = (item.y + Math.sin(time * .00035 + item.phase) * .045) * height;
+      const scale = Math.max(34, Math.min(width * .22, 210)) * item.size;
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.scale(item.dir * scale / 180, scale / 100);
+      ctx.font = '12px "Kibernetyk Mono", monospace';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      for (let row = -13; row <= 13; row++) {
+        for (let col = -27; col <= 27; col++) {
+          const nx = col / 27, ny = row / 13;
+          const body = (nx * nx) / .78 + (ny * ny) / .72;
+          const tail = nx < -.72 && Math.abs(ny) < (1 - Math.abs(nx)) * .9;
+          const head = nx > .72 && Math.abs(ny) < .24;
+          const fin = Math.abs(nx) < .2 && Math.abs(ny) > .62 && Math.abs(ny) < .95;
+          if (body > 1 && !tail && !head && !fin) continue;
+          const shimmer = Math.sin(col * .55 + row * .8 + time * .002 + item.phase);
+          const glyphIndex = Math.max(1, Math.min(KOI_GLYPHS.length - 1, Math.floor((shimmer + 1) * 4.8)));
+          ctx.fillStyle = head ? 'rgba(207,185,255,.9)' : fin ? 'rgba(183,239,205,.55)' : 'rgba(191,174,245,' + (.17 + (1 - Math.min(1, body)) * .42) + ')';
+          const glyph = head ? '◉' : tail ? (row < 0 ? '/' : '\\') : fin ? '~' : KOI_GLYPHS[glyphIndex];
+          ctx.fillText(glyph, col * 5.8, row * 6.3);
+        }
       }
-      tick++; if (!reduced) raf = requestAnimationFrame(draw);
+      ctx.restore();
     };
-    draw();
+    const draw = (time: number) => {
+      ctx.clearRect(0, 0, width, height);
+      fish.forEach((item) => drawFish(item, reduced ? 1800 : time));
+      if (!reduced) raf = requestAnimationFrame(draw);
+    };
+    draw(1800);
+    if (!reduced) raf = requestAnimationFrame(draw);
     return () => { cancelAnimationFrame(raf); observer.disconnect(); };
   }, []);
-  return <canvas ref={canvasRef} className="pl-ascii-canvas" aria-label="Анимированная ASCII-сцена сетевого туннеля" />;
+  return <canvas ref={canvasRef} className="pl-koi-canvas" aria-hidden="true" />;
 }
 export default function PublicLanding() {
   const { theme, toggleTheme, canToggle } = useTheme();
@@ -72,6 +83,7 @@ export default function PublicLanding() {
   const title = config?.title?.trim() || 'PRIVATE BY\nDESIGN.';
   const subtitle = config?.subtitle?.trim() || 'Личное VPN-подключение. Ваш трафик — по защищённому маршруту. Без лишних действий и непонятных условий.';
   return <main className={`public-landing ${light ? 'pl-light' : 'pl-dark'}`}>
+    <KoiBackground />
     <div className="pl-grain" aria-hidden="true" />
     <header className="pl-topbar">
       <a className="pl-logo" href="/" aria-label="MDPN"><span className="pl-logo-glyph">M<span>_</span></span><span>MDPN</span></a>
@@ -81,7 +93,7 @@ export default function PublicLanding() {
     <section className="pl-entry">
       <div className="pl-entry-rail"><span>MDPN / 001</span><span>SECURE ROUTING SYSTEM</span><span>SCROLL TO EXPLORE ↓</span></div>
       <div className="pl-entry-copy"><div className="pl-overline"><span>01</span> YOUR NETWORK. YOUR RULES.</div><h1>{title.split('\n').map((line, i) => <span key={i}>{line}{i === 0 && title.includes('\n') ? <br /> : null}</span>)}</h1><p>{subtitle}</p><div className="pl-entry-actions"><a className="pl-cta" href="#plans">НАЙТИ СВОЙ МАРШРУТ <span>↗</span></a><span className="pl-entry-note">ПОДКЛЮЧЕНИЕ ЗА НЕСКОЛЬКО ШАГОВ</span></div></div>
-      <div className="pl-orbit-stage"><div className="pl-orbit-label pl-orbit-label-a">01 / ENCRYPT</div><div className="pl-orbit-label pl-orbit-label-b">02 / ROUTE</div><div className="pl-orbit-ring pl-ring-a" /><div className="pl-orbit-ring pl-ring-b" /><div className="pl-orbit-ring pl-ring-c" /><div className="pl-orbit-core"><AsciiField /><div className="pl-core-cross">+</div></div><div className="pl-orbit-node pl-node-a"><i />DEVICE</div><div className="pl-orbit-node pl-node-b"><i />SERVER</div><div className="pl-orbit-caption">FIG. 001 <b>PRIVATE ROUTE</b></div></div>
+      <div className="pl-entry-visual" aria-hidden="true"><span>MDPN</span><b>PRIVATE<br />NETWORK</b></div>
       <div className="pl-entry-bottom"><span>ENCRYPTED CONNECTION</span><span>NO. 001 — MDPN</span><span>↓</span></div>
     </section>
     <section className="pl-manifesto" id="about"><div className="pl-manifesto-side">THE IDEA / 01</div><div className="pl-manifesto-main"><div className="pl-section-tag">01 — ЧТО ДЕЛАЕТ MDPN</div><h2>Интернет<br />идёт <em>своим</em><br />путём.</h2></div><div className="pl-manifesto-aside"><p>MDPN создаёт защищённый маршрут между вашим устройством и VPN-сервером. Лаконичный сервис, в котором главное — подключение и понятные условия.</p><div className="pl-facts"><div><b>01</b><span>Шифрование канала</span></div><div><b>02</b><span>Маршрут через VPN</span></div><div><b>03</b><span>Устройства по тарифу</span></div></div></div></section>
