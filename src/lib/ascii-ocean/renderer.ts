@@ -366,24 +366,26 @@ const SHAPES: Record<SharkKind, SharkShape> = {
   // Whale shark: a broad flat wedge cut straight across at the mouth, ridges down the back, pale spots on a
   // lattice, long swept pectorals and a crescent tail. Cool blue-grey from above. Ported from haj's whale.ts.
   koi: {
+    // Koi silhouette: blunt rounded head, deep oval shoulder, long tapered peduncle.
     halfWidth: (s) => {
-      if (s < 0.08) return 0.055 * Math.pow(Math.sin((s / 0.08) * Math.PI / 2), 0.8);
-      if (s < 0.25) return 0.055 + 0.065 * smoothstep(0.08, 0.25, s);
-      if (s < 0.62) return 0.12 - 0.012 * smoothstep(0.25, 0.62, s);
-      if (s < 0.84) return 0.108 * (1 - smoothstep(0.62, 0.84, s)) + 0.018;
-      return 0.018 * (1 - smoothstep(0.84, 1, s)) + 0.002;
+      if (s < 0.07) return 0.065 * Math.pow(Math.sin((s / 0.07) * Math.PI / 2), 0.72);
+      if (s < 0.2) return 0.065 + 0.075 * smoothstep(0.07, 0.2, s);
+      if (s < 0.43) return 0.14 - 0.008 * smoothstep(0.2, 0.43, s);
+      if (s < 0.68) return 0.132 - 0.052 * smoothstep(0.43, 0.68, s);
+      if (s < 0.87) return 0.08 - 0.062 * smoothstep(0.68, 0.87, s);
+      return 0.018 * (1 - smoothstep(0.87, 1, s)) + 0.003;
     },
-    pectoral: [0.2, 0.38, 0.48, 0.23],
+    pectoral: [0.16, 0.38, 0.48, 0.29],
     falcate: false,
-    pelvic: [0.57, 0.64, 0.68, 0.075],
+    pelvic: [0.58, 0.66, 0.7, 0.09],
     caudal: 0,
     fanTail: true,
-    dorsal: [0.38, 0.52],
-    dorsalAcross: 0.16,
-    secondDorsal: [0.7, 0.74],
-    eye: [0.045, 0.075],
-    eyeAcross: 0.78,
-    gills: [0.12, 0.2],
+    dorsal: [0.34, 0.53],
+    dorsalAcross: 0.2,
+    secondDorsal: [0.72, 0.76],
+    eye: [0.035, 0.065],
+    eyeAcross: 0.76,
+    gills: [0.105, 0.18],
     koi: true,
     tint: [1.7, 0.58, 0.18],
   },
@@ -895,8 +897,14 @@ export class AsciiRenderer {
       return true;
     }
     if (shape.fanTail && s > 0.84) {
-      const fan = inTriangle(u, a, L * 0.84, 0, L, L * 0.16, L * 0.98, 0) || inTriangle(u, a, L * 0.84, 0, L, -L * 0.16, L * 0.98, 0);
-      if (fan) { this.hitFlag = FLAG_FIN; this.hitShade = 0.32 + 0.2 * (1 - Math.abs(a) / (L * 0.16)); return true; }
+      const signedAcross = a * bestSign;
+      const fan = inTriangle(u, signedAcross, L * 0.84, 0, L, L * 0.19, L * 0.985, 0) ||
+        inTriangle(u, signedAcross, L * 0.84, 0, L, -L * 0.19, L * 0.985, 0);
+      if (fan) {
+        this.hitFlag = FLAG_FIN;
+        this.hitShade = 0.3 + 0.24 * (1 - Math.abs(signedAcross) / (L * 0.19));
+        return true;
+      }
     }
     if (shape.lobes) {
       const lobe = bestSign > 0 ? shape.lobes.upper : shape.lobes.lower;
