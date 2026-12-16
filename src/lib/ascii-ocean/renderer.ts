@@ -616,7 +616,8 @@ export class AsciiRenderer {
       this.sharkFlag.fill(0);
       this.sharkShadow.fill(0);
     } else {
-      this.updateKoi(t);\n      this.rasterizeSharks([...world.sharks, this.koi], t);
+      this.updateKoi(t);
+      this.rasterizeSharks([...world.sharks, this.koi], t);
     }
     this.depositWake(world);
     this.diffuse(dt);
@@ -865,7 +866,11 @@ export class AsciiRenderer {
       this.hitShade = 0.36;
       return true;
     }
-    if (shape.fanTail && s > 0.84) {\n      const fan = inTriangle(u, a, L * 0.84, 0, L, L * 0.16, L * 0.98, 0) || inTriangle(u, a, L * 0.84, 0, L, -L * 0.16, L * 0.98, 0);\n      if (fan) { this.hitFlag = FLAG_FIN; this.hitShade = 0.32 + 0.2 * (1 - Math.abs(a) / (L * 0.16)); return true; }\n    }\n    if (shape.lobes) {
+    if (shape.fanTail && s > 0.84) {
+      const fan = inTriangle(u, a, L * 0.84, 0, L, L * 0.16, L * 0.98, 0) || inTriangle(u, a, L * 0.84, 0, L, -L * 0.16, L * 0.98, 0);
+      if (fan) { this.hitFlag = FLAG_FIN; this.hitShade = 0.32 + 0.2 * (1 - Math.abs(a) / (L * 0.16)); return true; }
+    }
+    if (shape.lobes) {
       const lobe = bestSign > 0 ? shape.lobes.upper : shape.lobes.lower;
       if (inLobe(s, a / L, lobe)) {
         this.hitFlag = FLAG_FIN;
@@ -898,7 +903,14 @@ export class AsciiRenderer {
     return head ? FLAG_FLECK : FLAG_SPOT;
   }
 
-  private koiPattern(s: number, v: number, L: number) {\n    if (s < 0.16 || s > 0.78) return false;\n    const across = Math.abs(v) / (this.shape.halfWidth(s) * L);\n    const patch = Math.sin(s * 31 + Math.sin(v / L * 19) * 1.7) + Math.cos(v / L * 28 - s * 13);\n    return patch > 1.05 && across < 0.78;\n  }\n\n  /** Whether a body point (s along, v across) falls on a dark marking. */
+  private koiPattern(s: number, v: number, L: number) {
+    if (s < 0.16 || s > 0.78) return false;
+    const across = Math.abs(v) / (this.shape.halfWidth(s) * L);
+    const patch = Math.sin(s * 31 + Math.sin(v / L * 19) * 1.7) + Math.cos(v / L * 28 - s * 13);
+    return patch > 1.05 && across < 0.78;
+  }
+
+  /** Whether a body point (s along, v across) falls on a dark marking. */
   private marked(s: number, v: number, L: number, across: number) {
     if (this.shape === SHAPES.tiger) {
       // Wavy vertical bars over the back half, fading out toward the head.
@@ -1032,7 +1044,17 @@ export class AsciiRenderer {
     }
   }
 
-  private koiTone(level: number) {\n    const k = clamp(level / 255, 0, 1);\n    if (this.palette.bg === "#000") {\n      const shade = 0.22 + k * 0.78;\n      return `rgb(${Math.round(112 + 143 * shade)},${Math.round(35 + 116 * shade)},${Math.round(12 + 48 * shade)})`;\n    }\n    const shade = 0.18 + k * 0.82;\n    return `rgb(${Math.round(92 + 163 * shade)},${Math.round(30 + 120 * shade)},${Math.round(12 + 54 * shade)})`;\n  }\n\n  private drawSharks(t: number) {
+  private koiTone(level: number) {
+    const k = clamp(level / 255, 0, 1);
+    if (this.palette.bg === "#000") {
+      const shade = 0.22 + k * 0.78;
+      return `rgb(${Math.round(112 + 143 * shade)},${Math.round(35 + 116 * shade)},${Math.round(12 + 48 * shade)})`;
+    }
+    const shade = 0.18 + k * 0.82;
+    return `rgb(${Math.round(92 + 163 * shade)},${Math.round(30 + 120 * shade)},${Math.round(12 + 54 * shade)})`;
+  }
+
+  private drawSharks(t: number) {
     const { ctx, cols, rows, cw, ch, sharkFlag, sharkShade, sharkKey, sharkDepth, sharkKind, palette, stage } = this;
     const n = cols * rows;
     for (let i = 0; i < n; i++) {
@@ -1045,7 +1067,9 @@ export class AsciiRenderer {
       const key = sharkKey[i];
       const shade = sharkShade[i];
       const dim = 0.7 + 0.3 * sharkDepth[i];
-      const kind = KINDS[sharkKind[i]];\n      const [tr, tg, tb] = SHAPES[kind].tint;\n      const isKoi = kind === "koi";
+      const kind = KINDS[sharkKind[i]];
+      const [tr, tg, tb] = SHAPES[kind].tint;
+      const isKoi = kind === "koi";
 
       // Colours re-roll on a staggered clock so the hide shimmers.
       const tick = Math.floor(t * 2.4 + (key % 997) / 97);
