@@ -157,7 +157,7 @@ export default function PublicLanding() {
                 <div className="pl-plan-meta"><span>{tariff.traffic_limit_gb > 0 ? `${tariff.traffic_limit_gb} GB трафика` : 'Безлимит'}</span><span>{tariff.device_limit > 0 ? `${tariff.device_limit} устройства` : 'Устройства по условиям тарифа'}</span></div>
                 <a
                   className="pl-plan-link"
-                  href={`/buy/${encodeURIComponent(LANDING_SLUG)}?tariff_id=${tariff.id}&period_days=${selected.days}`}
+                  href={`/buy/${encodeURIComponent(LANDING_SLUG)}?tariff_id=${tariff.id}&period_days=${selectedPeriods[tariff.id] ?? [...tariff.periods].sort((a, b) => a.days - b.days)[0]?.days ?? 0}`}
                 >Выбрать тариф <span>↗</span></a>
               </article>
             ))}
