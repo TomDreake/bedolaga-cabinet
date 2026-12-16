@@ -838,8 +838,14 @@ export default function QuickPurchase() {
   }, [config?.analytics_view_enabled, config?.analytics_view_goal]);
 
   // Selection state
-  const [selectedTariffId, setSelectedTariffId] = useState<number | null>(null);
-  const [selectedPeriodDays, setSelectedPeriodDays] = useState<number | null>(null);
+  const [selectedTariffId, setSelectedTariffId] = useState<number | null>(() => {
+    const value = Number(new URLSearchParams(window.location.search).get('tariff_id'));
+    return Number.isInteger(value) && value > 0 ? value : null;
+  });
+  const [selectedPeriodDays, setSelectedPeriodDays] = useState<number | null>(() => {
+    const value = Number(new URLSearchParams(window.location.search).get('period_days'));
+    return Number.isInteger(value) && value > 0 ? value : null;
+  });
   const contactKey = `lp_contact_${slug ?? ''}`;
   const [contactValue, setContactValue] = useState(() => readContactPrefill(contactKey));
   // Контакт уже в состоянии — вычищаем его из адресной строки, чтобы личный
