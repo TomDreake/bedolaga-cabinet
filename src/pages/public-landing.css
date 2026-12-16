@@ -188,3 +188,20 @@ html:has(.public-landing){scroll-behavior:smooth}
   html:has(.public-landing){scroll-behavior:auto}
   .pl-orange-fish{visibility:hidden}
 }
+
+/* Stable small-viewport canvas: mobile browser chrome must not resize the
+   simulation every time the user scrolls. Keep the background on its own layer. */
+.pl-ascii-ocean{
+  top:0;
+  bottom:auto;
+  height:100vh;
+  height:100svh;
+  width:100vw;
+  contain:strict;
+  transform:translate3d(0,0,0);
+  backface-visibility:hidden;
+  will-change:transform;
+}
+@media(max-width:640px){
+  .pl-ascii-ocean{height:100svh}
+}
