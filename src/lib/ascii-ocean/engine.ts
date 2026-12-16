@@ -3,7 +3,7 @@ import { AsciiRenderer, type Stage, type Theme } from "./renderer";
 import { World, type SharkSpec } from "./world";
 
 const STEP = 1 / 60;
-const MAX_STEPS = 4;
+const MAX_STEPS = 3;
 
 export interface OceanOptions {
   /** Fish population. 0 leaves only the sharks. Default: scaled to the canvas area. */
@@ -111,7 +111,7 @@ export class OceanEngine {
   }
 
   private frame = (now: number) => {
-    const dt = Math.min(0.1, (now - this.last) / 1000);
+    const dt = Math.min(0.05, (now - this.last) / 1000);
     this.last = now;
     this.acc += dt;
     let steps = 0;
@@ -120,7 +120,9 @@ export class OceanEngine {
       this.acc -= STEP;
       steps++;
     }
-    if (steps === MAX_STEPS) this.acc = 0;
+    // Drop only whole overdue steps, retaining the fractional remainder so the
+    // simulation phase does not jump when a mobile frame briefly runs late.
+    if (steps === MAX_STEPS && this.acc >= STEP) this.acc %= STEP;
     this.renderer.render(this.world, dt);
     this.raf = requestAnimationFrame(this.frame);
   };
