@@ -746,7 +746,9 @@ export class AsciiRenderer {
     const H = this.height;
     // Keep the fish's physical size stable while mobile browser chrome
     // expands and contracts the viewport; only its orbit follows the canvas.
-    const mobile = W <= 640;\n    const L = clamp(Math.min(W, H) * (mobile ? 0.105 : 0.135), mobile ? 44 : 72, mobile ? 76 : 128);\n    this.koi.length = L;
+    const mobile = W <= 640;
+    const L = clamp(Math.min(W, H) * (mobile ? 0.105 : 0.135), mobile ? 44 : 72, mobile ? 76 : 128);
+    this.koi.length = L;
     const rx = Math.min(W * 0.34, 420);
     const ry = Math.min(H * 0.25, 220);
     // A gently changing orbit keeps the koi weaving around the school rather
