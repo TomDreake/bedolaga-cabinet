@@ -3,12 +3,12 @@ import { useTheme } from '@/hooks/useTheme';
 import { useQuery } from '@tanstack/react-query';
 import { landingApi } from '@/api/landings';
 import { AsciiOceanBackground } from '@/components/AsciiOceanBackground';
-import { ArrowRightIcon, GlobeIcon, LockIcon, MoonIcon, ServerIcon, SunIcon } from '@/components/icons';
+import { ArrowRightIcon, GlobeIcon, LockIcon, MoonIcon, NetworkIcon, ServerIcon, SunIcon } from '@/components/icons';
 import './public-landing.css';
 
 const LANDING_SLUG = import.meta.env.VITE_PUBLIC_LANDING_SLUG || 'mdpn';
 const features = [
-  { icon: GlobeIcon, title: 'Раздельная маршрутизация', description: 'Локальный и зарубежный трафик идут по своим маршрутам: VPN используется там, где он нужен, без лишнего обхода.' },
+  { icon: NetworkIcon, title: 'Раздельная маршрутизация', description: 'Локальный и зарубежный трафик идут по своим маршрутам: VPN используется там, где он нужен, без лишнего обхода.' },
   { icon: GlobeIcon, title: 'Локальные приложения работают', description: 'Банковские, городские и другие локальные приложения могут работать без постоянного отключения VPN.' },
   { icon: LockIcon, title: 'Шифрование соединения', description: 'VPN защищает передаваемые данные между вашим устройством и сервером.' },
   { icon: ServerIcon, title: 'Блокировка рекламы', description: 'Сетевой фильтр помогает убирать рекламные запросы во время использования VPN.' },
