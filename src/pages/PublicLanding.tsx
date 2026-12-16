@@ -108,7 +108,7 @@ export default function PublicLanding() {
                 <div className="pl-feature-icon"><Icon className="pl-glyph h-6 w-6" /></div>
                 <span className="pl-feature-index">0{index + 1}</span>
                 <h3>{feature.title}</h3>
-                <p>{'description' in feature ? feature.description : feature.description}</p>
+                <p>{feature.description}</p>
               </article>
             );
           })}
