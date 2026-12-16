@@ -78,7 +78,7 @@ export default function PublicLanding() {
     </header>
     <section className="pl-entry">
       <div className="pl-entry-rail"><span>mфn / 001</span><span>SECURE ROUTING SYSTEM</span><span>SCROLL TO EXPLORE ↓</span></div>
-      <div className="pl-entry-copy"><div className="pl-overline"><span>01</span> PRIVATE ACCESS. CLEAR TERMS.</div><h1>{title.split('\n').map((line, i) => <span key={i}>{line}{i === 0 && title.includes('\n') ? <br /> : null}</span>)}</h1><p>{subtitle}</p><div className="pl-entry-actions"><a className="pl-cta" href="#plans">НАЙТИ СВОЙ МАРШРУТ <span>↗</span></a><span className="pl-entry-note">ПОДКЛЮЧЕНИЕ ЗА НЕСКОЛЬКО ШАГОВ</span></div></div>
+      <div className="pl-entry-copy"><div className="pl-overline"><span>01</span> PRIVATE ACCESS. CLEAR TERMS.</div>{config && <h1>{title.split('\n').map((line, i) => <span key={i}>{line}{i === 0 && title.includes('\n') ? <br /> : null}</span>)}</h1>}<p>{subtitle}</p><div className="pl-entry-actions"><a className="pl-cta" href="#plans">НАЙТИ СВОЙ МАРШРУТ <span>↗</span></a><span className="pl-entry-note">ПОДКЛЮЧЕНИЕ ЗА НЕСКОЛЬКО ШАГОВ</span></div></div>
       <div className="pl-entry-visual" aria-hidden="true"><span>mфn</span><b>PRIVATE<br />NETWORK</b></div>
       <div className="pl-entry-bottom"><span>ENCRYPTED CONNECTION</span><span>NO. 001 — mфn</span><span>↓</span></div>
     </section>
