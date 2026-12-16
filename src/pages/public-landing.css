@@ -333,3 +333,9 @@ html:has(.public-landing){scroll-behavior:smooth}
 @media(prefers-reduced-motion:reduce){
  .public-landing,.public-landing *{transition-duration:.01ms!important}
 }
+
+
+/* Mobile pricing headline: keep the stacked display lines visually separate. */
+@media(max-width:640px){
+  .pl-pricing-head h2{line-height:1.06}
+}
