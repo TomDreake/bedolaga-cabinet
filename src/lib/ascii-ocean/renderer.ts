@@ -366,25 +366,25 @@ const SHAPES: Record<SharkKind, SharkShape> = {
   // Whale shark: a broad flat wedge cut straight across at the mouth, ridges down the back, pale spots on a
   // lattice, long swept pectorals and a crescent tail. Cool blue-grey from above. Ported from haj's whale.ts.
   koi: {
-    // Koi silhouette: blunt rounded head, deep oval shoulder, long tapered peduncle.
+    // Compact koi: small rounded head, agile spindle body and a light fan tail.
     halfWidth: (s) => {
-      if (s < 0.07) return 0.065 * Math.pow(Math.sin((s / 0.07) * Math.PI / 2), 0.72);
-      if (s < 0.2) return 0.065 + 0.075 * smoothstep(0.07, 0.2, s);
-      if (s < 0.43) return 0.14 - 0.008 * smoothstep(0.2, 0.43, s);
-      if (s < 0.68) return 0.132 - 0.052 * smoothstep(0.43, 0.68, s);
-      if (s < 0.87) return 0.08 - 0.062 * smoothstep(0.68, 0.87, s);
-      return 0.018 * (1 - smoothstep(0.87, 1, s)) + 0.003;
+      if (s < 0.075) return 0.052 * Math.pow(Math.sin((s / 0.075) * Math.PI / 2), 0.78);
+      if (s < 0.22) return 0.052 + 0.052 * smoothstep(0.075, 0.22, s);
+      if (s < 0.43) return 0.104 - 0.006 * smoothstep(0.22, 0.43, s);
+      if (s < 0.68) return 0.098 - 0.043 * smoothstep(0.43, 0.68, s);
+      if (s < 0.87) return 0.055 - 0.042 * smoothstep(0.68, 0.87, s);
+      return 0.013 * (1 - smoothstep(0.87, 1, s)) + 0.002;
     },
-    pectoral: [0.16, 0.38, 0.48, 0.29],
+    pectoral: [0.16, 0.36, 0.46, 0.22],
     falcate: false,
-    pelvic: [0.58, 0.66, 0.7, 0.09],
+    pelvic: [0.58, 0.66, 0.7, 0.065],
     caudal: 0,
     fanTail: true,
-    dorsal: [0.34, 0.53],
-    dorsalAcross: 0.2,
+    dorsal: [0.34, 0.51],
+    dorsalAcross: 0.16,
     secondDorsal: [0.72, 0.76],
     eye: [0.035, 0.065],
-    eyeAcross: 0.76,
+    eyeAcross: 0.78,
     gills: [0.105, 0.18],
     koi: true,
     tint: [1.7, 0.58, 0.18],
@@ -493,7 +493,7 @@ export class AsciiRenderer {
   private shape = SHAPES.classic;
   private sharkId = 0;
   private koi: Shark = {
-    id: 99, kind: "koi", length: 210, nodes: new Float32Array(SHARK_NODES * 2),
+    id: 99, kind: "koi", length: 128, nodes: new Float32Array(SHARK_NODES * 2),
     heading: 0, speed: 42, phase: 0, turn: 0, hunger: 0, wander: 0,
     orbitDir: 1, orbitRadius: 0, target: null, retargetAt: 0, depth: 1,
   };
@@ -747,22 +747,29 @@ export class AsciiRenderer {
     // Keep the fish's physical size stable while mobile browser chrome
     // expands and contracts the viewport; only its orbit follows the canvas.
     const L = this.koi.length;
-    const rx = Math.min(W * 0.31, 390);
-    const ry = Math.min(H * 0.23, 205);
-    const a = t * 0.17 - Math.PI / 2;
-    const x = W / 2 + Math.cos(a) * rx;
-    const y = H / 2 + Math.sin(a) * ry;
-    const dx = -Math.sin(a) * rx;
-    const dy = Math.cos(a) * ry;
+    const rx = Math.min(W * 0.34, 420);
+    const ry = Math.min(H * 0.25, 220);
+    // A gently changing orbit keeps the koi weaving around the school rather
+    // than tracing a mechanical ellipse.
+    const a = t * 0.31 - Math.PI / 2;
+    const x = W / 2 + Math.cos(a) * rx + Math.sin(t * 0.73) * 18;
+    const y = H / 2 + Math.sin(a) * ry + Math.sin(t * 0.57) * 12;
+    const dx = -Math.sin(a) * rx + Math.cos(t * 0.73) * 13.1;
+    const dy = Math.cos(a) * ry + Math.cos(t * 0.57) * 6.84;
     const heading = Math.atan2(dy, dx);
     const seg = L / (SHARK_NODES - 1);
 
     this.koi.heading = heading;
-    this.koi.speed = 42;
-    this.koi.phase = t * 2.8;
+    this.koi.speed = 58 + Math.sin(t * 1.7) * 12;
+    this.koi.phase = t * 5.4;
     for (let k = 0; k < SHARK_NODES; k++) {
       const s = k / (SHARK_NODES - 1);
-      const wave = Math.sin(this.koi.phase - s * 5.2) * L * 0.018 * s * s;
+      // Stronger travelling wave, concentrated toward the tail for a nimble
+      // swimming motion; small counter-waves make the spine feel supple.
+      const wave = (
+        Math.sin(this.koi.phase - s * 7.2) * 0.052 * s * s +
+        Math.sin(this.koi.phase * 0.48 - s * 3.1) * 0.012 * s
+      ) * L;
       this.koi.nodes[k * 2] = x - Math.cos(heading) * seg * k - Math.sin(heading) * wave;
       this.koi.nodes[k * 2 + 1] = y - Math.sin(heading) * seg * k + Math.cos(heading) * wave;
     }
