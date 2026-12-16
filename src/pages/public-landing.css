@@ -220,3 +220,35 @@ html:has(.public-landing){scroll-behavior:smooth}
  .pl-server-group>span{font-size:11px}
  .pl-server-lte{padding:13px}
 }
+
+/* Service intro stays editorial; server inventory gets its own full-width row. */
+.pl-manifesto{grid-template-columns:9% minmax(0,1.1fr) minmax(220px,.9fr);align-items:center}
+.pl-manifesto-aside{align-self:center;max-width:390px}
+.pl-manifesto-aside>p{max-width:360px;margin:0}
+.pl-network{position:relative;display:grid;grid-template-columns:minmax(240px,.8fr) minmax(0,1.2fr);gap:8%;padding:100px 10%;border-bottom:1px solid var(--line);background:rgba(7,9,16,.16)}
+.pl-light .pl-network{background:rgba(233,233,239,.18)}
+.pl-network-heading h2{margin:25px 0 0;font-size:clamp(48px,6vw,82px);font-weight:500;line-height:.9;letter-spacing:-.08em}
+.pl-network-heading h2 em{font-style:normal;color:var(--accent)}
+.pl-network-content{display:grid;gap:28px;align-content:center}
+.pl-network .pl-server-group{display:grid;gap:14px}
+.pl-network .pl-server-group>b,.pl-network .pl-server-group>div>b{font-size:10px;letter-spacing:.12em;color:var(--muted);font-weight:500}
+.pl-server-pills{display:flex;flex-wrap:wrap;gap:9px}
+.pl-server-pills>span{display:inline-flex;align-items:center;gap:9px;padding:12px 15px;border:1px solid var(--line);font-size:12px;color:var(--text);background:rgba(130,130,150,.055)}
+.pl-server-pills strong{font-size:9px;letter-spacing:.08em;color:var(--accent);font-weight:500}
+.pl-network .pl-server-lte{grid-template-columns:minmax(150px,.8fr) minmax(0,1.2fr);align-items:center;gap:18px;padding:20px;border:1px solid rgba(160,130,220,.32);background:rgba(150,120,210,.075)}
+.pl-network .pl-server-lte p{margin:9px 0 0;color:var(--muted);font-size:11px;line-height:1.7}
+@media(max-width:950px){
+ .pl-network{grid-template-columns:1fr;gap:35px;padding:85px 7%}
+ .pl-network-heading h2{font-size:clamp(44px,8vw,68px)}
+}
+@media(max-width:640px){
+ .pl-manifesto{grid-template-columns:1fr;gap:26px;padding:78px 7%}
+ .pl-manifesto-aside{max-width:100%}
+ .pl-manifesto-aside>p{font-size:12px;line-height:1.8}
+ .pl-network{padding:75px 7%;gap:28px}
+ .pl-network-content{gap:22px}
+ .pl-server-pills{gap:7px}
+ .pl-server-pills>span{padding:10px 11px;font-size:10px}
+ .pl-network .pl-server-lte{grid-template-columns:1fr;padding:15px;gap:14px}
+ .pl-network .pl-server-lte p{font-size:10px}
+}
