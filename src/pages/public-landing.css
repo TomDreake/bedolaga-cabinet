@@ -168,3 +168,14 @@
  .pl-nav a{font-size:8px}
  .pl-topbar-actions{margin-left:auto}
 }
+
+/* Official mфn infinity mark */
+.pl-logo{display:flex;align-items:center;gap:12px;letter-spacing:0}
+.pl-logo img{display:block;width:42px;height:42px;object-fit:contain;flex:0 0 auto}
+.pl-logo .pl-wordmark{font-size:20px;font-weight:700;letter-spacing:.12em;color:var(--text);line-height:1}
+.pl-footer .pl-logo img{width:46px;height:46px}
+@media(max-width:640px){
+ .pl-logo img{width:36px;height:36px}
+ .pl-logo .pl-wordmark{font-size:18px}
+ .pl-footer .pl-logo img{width:40px;height:40px}
+}
