@@ -9,6 +9,8 @@ interface ImportMetaEnv {
   readonly VITE_APP_LOGO?: string;
   /** Optional override for the backend liveness URL (defaults to `<origin>/health/unified`). */
   readonly VITE_HEALTH_URL?: string;
+  /** Optional public landing slug (defaults to `mdpn`). */
+  readonly VITE_PUBLIC_LANDING_SLUG?: string;
 }
 
 interface ImportMeta {
