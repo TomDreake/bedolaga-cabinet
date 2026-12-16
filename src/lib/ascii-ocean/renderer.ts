@@ -738,6 +738,34 @@ export class AsciiRenderer {
 
   // ── sharks ──────────────────────────────────────────────────────────
 
+  /** Move the orange koi around the shark school on a smooth elliptical path. */
+  private updateKoi(t: number) {
+    const W = this.width;
+    const H = this.height;
+    const minSide = Math.min(W, H);
+    const L = clamp(minSide * 0.27, 112, 220);
+    const rx = Math.min(W * 0.31, 390);
+    const ry = Math.min(H * 0.23, 205);
+    const a = t * 0.17 - Math.PI / 2;
+    const x = W / 2 + Math.cos(a) * rx;
+    const y = H / 2 + Math.sin(a) * ry;
+    const dx = -Math.sin(a) * rx;
+    const dy = Math.cos(a) * ry;
+    const heading = Math.atan2(dy, dx);
+    const seg = L / (SHARK_NODES - 1);
+
+    this.koi.length = L;
+    this.koi.heading = heading;
+    this.koi.speed = 42;
+    this.koi.phase = t * 2.8;
+    for (let k = 0; k < SHARK_NODES; k++) {
+      const s = k / (SHARK_NODES - 1);
+      const wave = Math.sin(this.koi.phase - s * 5.2) * L * 0.018 * s * s;
+      this.koi.nodes[k * 2] = x - Math.cos(heading) * seg * k - Math.sin(heading) * wave;
+      this.koi.nodes[k * 2 + 1] = y - Math.sin(heading) * seg * k + Math.cos(heading) * wave;
+    }
+  }
+
   /**
    * Classify one point against the current shark (spine/arc already built).
    * Body coordinates: s along the spine (0 snout → 1 tail), v across it.
