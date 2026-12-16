@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { useTheme } from '@/hooks/useTheme';
 import { useQuery } from '@tanstack/react-query';
 import { landingApi } from '@/api/landings';
-import { ArrowRightIcon, GlobeIcon, LockIcon, MoonIcon, ServerIcon, ShieldIcon, SunIcon } from '@/components/icons';
+import { ArrowRightIcon, GlobeIcon, LockIcon, MoonIcon, ServerIcon, SunIcon } from '@/components/icons';
 import './public-landing.css';
 
 const LANDING_SLUG = import.meta.env.VITE_PUBLIC_LANDING_SLUG || 'mdpn';
