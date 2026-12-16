@@ -58,6 +58,7 @@ import OAuthCallback from './pages/OAuthCallback';
 import HomeScreen from './pages/HomeScreen';
 
 // User pages - lazy load
+const PublicLanding = lazyWithRetry(() => import('./pages/PublicLanding'));
 const Subscriptions = lazyWithRetry(() => import('./pages/Subscriptions'));
 // Развилка простого и полного вида страницы подписки (оба экрана внутри ленивые).
 const SubscriptionScreen = lazyWithRetry(() => import('./pages/SubscriptionScreen'));
@@ -281,6 +282,25 @@ function LegacySubscriptionRedirect() {
   return <Navigate to={`/subscriptions/${subscriptionId}`} replace />;
 }
 
+function RootRoute() {
+  const isAuthenticated = useAuthStore((state) => state.isAuthenticated);
+  const isLoading = useAuthStore((state) => state.isLoading);
+
+  if (isLoading) return <PageLoader variant="dark" />;
+  if (isAuthenticated) {
+    return (
+      <LazyPage>
+        <HomeScreen />
+      </LazyPage>
+    );
+  }
+  return (
+    <LazyPage>
+      <PublicLanding />
+    </LazyPage>
+  );
+}
+
 function App() {
   useAnalyticsCounters();
   // Pulls site-verification tokens (Antilopay apay-tag etc.) from the bot
@@ -358,16 +378,7 @@ function App() {
         />
 
         {/* Protected routes */}
-        <Route
-          path="/"
-          element={
-            <ProtectedRoute>
-              <LazyPage>
-                <HomeScreen />
-              </LazyPage>
-            </ProtectedRoute>
-          }
-        />
+        <Route path="/" element={<RootRoute />} />
         <Route
           path="/subscriptions"
           element={
