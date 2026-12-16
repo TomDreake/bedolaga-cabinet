@@ -150,6 +150,8 @@ export class World {
 
   resize(width: number, height: number, cellW: number, cellH: number) {
     const first = this.width === 0;
+    const oldWidth = this.width;
+    const oldHeight = this.height;
     this.width = width;
     this.height = height;
     // Spacing is set in grid cells so every fish lands in its own cell.
@@ -162,9 +164,26 @@ export class World {
       this.seed();
       return;
     }
+
+    // Preserve the whole scene proportionally when mobile browser chrome or
+    // device rotation changes the canvas size; clamping caused visible jumps.
+    const sx = width / Math.max(1, oldWidth);
+    const sy = height / Math.max(1, oldHeight);
+    const velocityScale = Math.sqrt(sx * sy);
     for (const f of this.fish) {
-      f.x = clamp(f.x, 0, width);
-      f.y = clamp(f.y, 0, height);
+      f.x *= sx;
+      f.y *= sy;
+      f.vx *= sx;
+      f.vy *= sy;
+    }
+    for (const shark of this.sharks) {
+      for (let k = 0; k < SHARK_NODES; k++) {
+        shark.nodes[k * 2] *= sx;
+        shark.nodes[k * 2 + 1] *= sy;
+      }
+      shark.length *= velocityScale;
+      shark.speed *= velocityScale;
+      shark.orbitRadius *= velocityScale;
     }
   }
 
