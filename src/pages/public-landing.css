@@ -119,3 +119,29 @@
  .pl-protocol-steps p{font-size:11px}
 }
 @media(prefers-reduced-motion:reduce){.pl-koi-canvas{display:none}}
+
+/* Original ASCII Sharks engine: fixed viewport ocean behind the complete page. */
+.pl-ascii-ocean{
+  position:fixed;
+  inset:0;
+  z-index:0;
+  display:block;
+  width:100%;
+  height:100%;
+  pointer-events:none;
+  opacity:.72;
+  mix-blend-mode:screen;
+}
+.pl-light .pl-ascii-ocean{
+  opacity:.48;
+  mix-blend-mode:multiply;
+}
+.pl-manifesto{background:rgba(15,19,31,.54)}
+.pl-light .pl-manifesto{background:rgba(232,232,241,.56)}
+.pl-pricing{background:rgba(16,21,34,.68)}
+.pl-light .pl-pricing{background:rgba(223,224,233,.66)}
+.pl-system,.pl-protocol{background:rgba(7,9,16,.12)}
+.pl-light .pl-system,.pl-light .pl-protocol{background:rgba(233,233,239,.12)}
+.pl-topbar{background:rgba(7,9,16,.42)}
+.pl-light .pl-topbar{background:rgba(235,235,242,.5)}
+@media(prefers-reduced-motion:reduce){.pl-ascii-ocean{visibility:hidden}}
