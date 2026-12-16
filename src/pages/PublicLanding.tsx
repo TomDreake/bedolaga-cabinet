@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import { useTheme } from '@/hooks/useTheme';
 import { useQuery } from '@tanstack/react-query';
 import { landingApi } from '@/api/landings';
+import { ArrowRightIcon, ChevronDownIcon, GlobeIcon, LockIcon, MoonIcon, ServerIcon, ShieldIcon, SunIcon, SubscriptionIcon } from '@/components/icons';
 import './public-landing.css';
 
 const LANDING_SLUG = import.meta.env.VITE_PUBLIC_LANDING_SLUG || 'mdpn';
@@ -21,10 +22,6 @@ function periodLabel(days: number) {
   if (days === 270) return '9 месяцев';
   if (days === 365) return '12 месяцев';
   return `${days} дней`;
-}
-
-function Glyph({ children }: { children: string }) {
-  return <span className="pl-glyph" aria-hidden="true">{children}</span>;
 }
 
 export default function PublicLanding() {
@@ -66,9 +63,9 @@ export default function PublicLanding() {
         </nav>
         <div className="pl-header-actions">
           <button className="pl-theme-toggle" type="button" onClick={toggleTheme} disabled={!canToggle} aria-label={light ? 'Включить тёмную тему' : 'Включить светлую тему'}>
-            <Glyph>{light ? '☾' : '☼'}</Glyph>
+            {light ? <MoonIcon className="pl-glyph h-5 w-5" /> : <SunIcon className="pl-glyph h-5 w-5" />}
           </button>
-          <a className="pl-login" href="/login">Войти <span>↗</span></a>
+          <a className="pl-login" href="/login">Войти <ArrowRightIcon className="h-4 w-4" /></a>
         </div>
       </header>
 
@@ -78,10 +75,10 @@ export default function PublicLanding() {
           <h1>{title.split('\n').map((line, index) => <span key={index}>{line}{index === 0 && title.includes('\n') ? <br /> : null}</span>)}</h1>
           <p className="pl-lead">{subtitle}</p>
           <div className="pl-hero-actions">
-            <a className="pl-primary-button" href={tariffs.length ? '#plans' : '/login'}>Подключиться <span>↗</span></a>
-            <a className="pl-secondary-button" href="#features">Изучить возможности <span>↓</span></a>
+            <a className="pl-primary-button" href={tariffs.length ? '#plans' : '/login'}>Подключиться <ArrowRightIcon className="h-4 w-4" /></a>
+            <a className="pl-secondary-button" href="#features">Изучить возможности <ChevronDownIcon className="h-4 w-4" /></a>
           </div>
-          <div className="pl-hero-note"><span className="pl-pixel">▦</span> Минимум действий. Больше контроля.</div>
+          <div className="pl-hero-note"><ShieldIcon className="pl-pixel h-4 w-4" /> Минимум действий. Больше контроля.</div>
         </div>
         <div className="pl-hero-art" aria-label="Абстрактная схема защищённого соединения">
           <div className="pl-orbit pl-orbit-one" />
@@ -108,7 +105,7 @@ export default function PublicLanding() {
         <div className="pl-feature-grid">
           {activeFeatures.map((feature, index) => (
             <article className="pl-glass-card pl-feature-card" key={`${feature.title}-${index}`}>
-              <div className="pl-card-top"><span>{String(index + 1).padStart(2, '0')} / FEATURE</span><Glyph>{['⌁', '◈', '▧'][index % 3]}</Glyph></div>
+              <div className="pl-card-top"><span>{String(index + 1).padStart(2, '0')} / FEATURE</span>{[<GlobeIcon key="globe" className="pl-glyph h-6 w-6" />, <LockIcon key="lock" className="pl-glyph h-6 w-6" />, <ServerIcon key="server" className="pl-glyph h-6 w-6" />][index % 3]}</div>
               <h3>{feature.title}</h3>
               <p>{feature.description}</p>
               <div className="pl-card-line" />
@@ -160,20 +157,20 @@ export default function PublicLanding() {
                 <a
                   className="pl-plan-link"
                   href={`/buy/${encodeURIComponent(LANDING_SLUG)}?tariff_id=${tariff.id}&period_days=${selectedPeriods[tariff.id] ?? [...tariff.periods].sort((a, b) => a.days - b.days)[0]?.days ?? 0}`}
-                >Выбрать тариф <span>↗</span></a>
+                >Выбрать тариф <ArrowRightIcon className="h-4 w-4" /></a>
               </article>
             ))}
           </div>
         ) : (
           <div className="pl-glass-card pl-plans-empty">
-            <Glyph>▦</Glyph><div><h3>Тарифы скоро появятся здесь</h3><p>Пока можно войти в кабинет и посмотреть доступные варианты подключения.</p></div><a className="pl-plan-link" href="/login">Открыть кабинет ↗</a>
+            <SubscriptionIcon className="pl-glyph h-7 w-7" /><div><h3>Тарифы скоро появятся здесь</h3><p>Пока можно войти в кабинет и посмотреть доступные варианты подключения.</p></div><a className="pl-plan-link" href="/login">Открыть кабинет ↗</a>
           </div>
         )}
       </section>
 
       <section className="pl-connect-section" id="connection">
         <div className="pl-connect-panel pl-glass-card">
-          <div className="pl-connect-copy"><div className="pl-eyebrow">03 / НАЧАТЬ ПРОСТО</div><h2>Ваш следующий<br /><em>шаг — подключение.</em></h2><p>Войдите в личный кабинет, чтобы выбрать тариф, оформить доступ и настроить устройства.</p><a className="pl-primary-button" href="/login">Перейти в кабинет <span>↗</span></a></div>
+          <div className="pl-connect-copy"><div className="pl-eyebrow">03 / НАЧАТЬ ПРОСТО</div><h2>Ваш следующий<br /><em>шаг — подключение.</em></h2><p>Войдите в личный кабинет, чтобы выбрать тариф, оформить доступ и настроить устройства.</p><a className="pl-primary-button" href="/login">Перейти в кабинет <ArrowRightIcon className="h-4 w-4" /></a></div>
           <div className="pl-connect-visual"><div className="pl-pixel-window"><div className="pl-window-bar"><i /><i /><i /><span>MDPN://CONNECT</span></div><div className="pl-window-content"><span className="pl-terminal-muted">› initializing secure session</span><span>› routing traffic<span className="pl-terminal-ok"> [ READY ]</span></span><span>› privacy mode<span className="pl-terminal-ok"> [ ON ]</span></span><b>_</b></div></div><div className="pl-connect-caption">SYSTEM STATUS / READY TO CONNECT</div></div>
         </div>
       </section>
@@ -181,7 +178,7 @@ export default function PublicLanding() {
       <footer className="pl-footer">
         <a className="pl-brand" href="/"><span className="pl-brand-mark">m<span>.</span></span><span>mdpn</span></a>
         <span>PRIVATE BY DESIGN.</span>
-        <div><a href="/privacy">Конфиденциальность</a><a href="/offer">Условия</a><a href="/login">Кабинет ↗</a></div>
+        <div><a href="/privacy">Конфиденциальность</a><a href="/offer">Условия</a><a href="/login">Кабинет</a></div>
         <small>© {new Date().getFullYear()} MDPN</small>
       </footer>
     </main>
