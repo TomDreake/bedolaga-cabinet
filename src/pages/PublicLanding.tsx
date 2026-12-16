@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react';
+import { useTheme } from '@/hooks/useTheme';
 import { useQuery } from '@tanstack/react-query';
 import { landingApi } from '@/api/landings';
 import './public-landing.css';
@@ -27,7 +28,8 @@ function Glyph({ children }: { children: string }) {
 }
 
 export default function PublicLanding() {
-  const [light, setLight] = useState(false);
+  const { theme, toggleTheme, canToggle } = useTheme();
+  const light = theme === 'light';
   const [selectedPeriods, setSelectedPeriods] = useState<Record<number, number>>({});
   const configQuery = useQuery({
     queryKey: ['public-landing-config', LANDING_SLUG],
@@ -63,7 +65,7 @@ export default function PublicLanding() {
           <a href="#connection">Подключение</a>
         </nav>
         <div className="pl-header-actions">
-          <button className="pl-theme-toggle" type="button" onClick={() => setLight((value) => !value)} aria-label={light ? 'Включить тёмную тему' : 'Включить светлую тему'}>
+          <button className="pl-theme-toggle" type="button" onClick={toggleTheme} disabled={!canToggle} aria-label={light ? 'Включить тёмную тему' : 'Включить светлую тему'}>
             <Glyph>{light ? '☾' : '☼'}</Glyph>
           </button>
           <a className="pl-login" href="/login">Войти <span>↗</span></a>
