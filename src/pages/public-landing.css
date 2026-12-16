@@ -179,3 +179,25 @@
  .pl-logo .pl-wordmark{font-size:18px}
  .pl-footer .pl-logo img{width:40px;height:40px}
 }
+
+/* Smooth in-page navigation, without changing cabinet-wide scrolling. */
+html:has(.public-landing){scroll-behavior:smooth}
+.public-landing section[id]{scroll-margin-top:24px}
+
+/* The orange mфn fish swims on a separate transparent layer above the grey school. */
+.pl-orange-fish{
+  position:fixed;
+  inset:0;
+  z-index:0;
+  display:block;
+  width:100%;
+  height:100%;
+  pointer-events:none;
+  opacity:1;
+  mix-blend-mode:normal;
+}
+.pl-light .pl-orange-fish{opacity:1}
+@media(prefers-reduced-motion:reduce){
+  html:has(.public-landing){scroll-behavior:auto}
+  .pl-orange-fish{visibility:hidden}
+}
