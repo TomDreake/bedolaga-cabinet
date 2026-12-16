@@ -746,7 +746,7 @@ export class AsciiRenderer {
     const H = this.height;
     // Keep the fish's physical size stable while mobile browser chrome
     // expands and contracts the viewport; only its orbit follows the canvas.
-    const L = this.koi.length;
+    const mobile = W <= 640;\n    const L = clamp(Math.min(W, H) * (mobile ? 0.105 : 0.135), mobile ? 44 : 72, mobile ? 76 : 128);\n    this.koi.length = L;
     const rx = Math.min(W * 0.34, 420);
     const ry = Math.min(H * 0.25, 220);
     // A gently changing orbit keeps the koi weaving around the school rather
@@ -1090,11 +1090,11 @@ export class AsciiRenderer {
   private koiTone(level: number) {
     const k = clamp(level / 255, 0, 1);
     if (this.palette.bg === "#000") {
-      const shade = 0.22 + k * 0.78;
-      return `rgb(${Math.round(112 + 143 * shade)},${Math.round(35 + 116 * shade)},${Math.round(12 + 48 * shade)})`;
+      const shade = 0.2 + k * 0.8;
+      return `rgb(${Math.round(70 + 155 * shade)},${Math.round(38 + 145 * shade)},${Math.round(112 + 135 * shade)})`;
     }
-    const shade = 0.18 + k * 0.82;
-    return `rgb(${Math.round(92 + 163 * shade)},${Math.round(30 + 120 * shade)},${Math.round(12 + 54 * shade)})`;
+    const shade = 0.2 + k * 0.8;
+    return `rgb(${Math.round(75 + 115 * shade)},${Math.round(48 + 95 * shade)},${Math.round(125 + 100 * shade)})`;
   }
 
   private drawSharks(t: number) {
