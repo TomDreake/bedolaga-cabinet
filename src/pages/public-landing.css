@@ -252,3 +252,33 @@ html:has(.public-landing){scroll-behavior:smooth}
  .pl-network .pl-server-lte{grid-template-columns:1fr;padding:15px;gap:14px}
  .pl-network .pl-server-lte p{font-size:10px}
 }
+
+/* Refined service intro: unbroken words, clean punctuation, wider copy area. */
+.pl-manifesto{grid-template-columns:9% minmax(0,1fr);align-items:start;row-gap:28px}
+.pl-manifesto-main{grid-column:2;min-width:0}
+.pl-manifesto-main h2{font-size:clamp(48px,7.2vw,98px);letter-spacing:-.075em;line-height:.98;overflow-wrap:normal;word-break:normal;hyphens:none}
+.pl-manifesto-main h2>span,.pl-network-heading h2>span{display:block;white-space:nowrap}
+.pl-manifesto-aside{grid-column:2;align-self:start;max-width:760px;padding:0;margin-left:clamp(0px,12vw,150px)}
+.pl-manifesto-aside>p{max-width:640px;margin:0;font-size:12px;line-height:1.85}
+.pl-network{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);align-items:start}
+.pl-network-heading{min-width:0}
+.pl-network-heading h2{font-size:clamp(44px,6vw,82px);letter-spacing:-.075em;line-height:.98;overflow-wrap:normal;word-break:normal;hyphens:none}
+.pl-network-heading h2>span{display:block;white-space:nowrap}
+.pl-network .pl-server-lte{background:rgba(150,120,210,.035);backdrop-filter:blur(18px) saturate(125%);-webkit-backdrop-filter:blur(18px) saturate(125%);border:1px solid rgba(150,120,210,.22);box-shadow:inset 0 1px 0 rgba(255,255,255,.16)}
+@media(max-width:950px){
+ .pl-manifesto{grid-template-columns:5% minmax(0,1fr);padding:90px 7%;row-gap:25px}
+ .pl-manifesto-main h2{font-size:clamp(43px,8vw,72px)}
+ .pl-manifesto-aside{margin-left:0;max-width:100%}
+ .pl-network{grid-template-columns:1fr;gap:30px}
+ .pl-network-heading h2{font-size:clamp(44px,8vw,68px)}
+}
+@media(max-width:640px){
+ .pl-manifesto{grid-template-columns:1fr;padding:76px 7%;gap:22px}
+ .pl-manifesto-side{writing-mode:initial;transform:none}
+ .pl-manifesto-main,.pl-manifesto-aside{grid-column:1}
+ .pl-manifesto-main h2{font-size:clamp(38px,10.8vw,66px);letter-spacing:-.065em;line-height:1}
+ .pl-manifesto-aside>p{font-size:11px;line-height:1.8}
+ .pl-network{padding:68px 7%;gap:25px}
+ .pl-network-heading h2{font-size:clamp(40px,11vw,64px)}
+ .pl-network .pl-server-lte{background:rgba(150,120,210,.028);backdrop-filter:blur(20px) saturate(130%);-webkit-backdrop-filter:blur(20px) saturate(130%)}
+}
