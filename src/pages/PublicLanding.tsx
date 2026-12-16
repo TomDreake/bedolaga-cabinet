@@ -154,8 +154,11 @@ export default function PublicLanding() {
                 );
               })()}
               {tariff.periods.length === 0 && <div className="pl-plan-price">Подробнее</div>}
-                <div className="pl-plan-meta"><span>{tariff.traffic_limit_gb > 0 ? `${tariff.traffic_limit_gb} GB трафика` : 'Без указанного лимита трафика'}</span><span>{tariff.device_limit > 0 ? `${tariff.device_limit} устройства` : 'Устройства по условиям тарифа'}</span></div>
-                <a className="pl-plan-link" href={`/buy/${encodeURIComponent(LANDING_SLUG)}`}>Выбрать тариф <span>↗</span></a>
+                <div className="pl-plan-meta"><span>{tariff.traffic_limit_gb > 0 ? `${tariff.traffic_limit_gb} GB трафика` : 'Безлимит'}</span><span>{tariff.device_limit > 0 ? `${tariff.device_limit} устройства` : 'Устройства по условиям тарифа'}</span></div>
+                <a
+                  className="pl-plan-link"
+                  href={`/buy/${encodeURIComponent(LANDING_SLUG)}?tariff_id=${tariff.id}&period_days=${selected.days}`}
+                >Выбрать тариф <span>↗</span></a>
               </article>
             ))}
           </div>
