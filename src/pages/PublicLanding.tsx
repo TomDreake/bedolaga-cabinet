@@ -12,9 +12,15 @@ const features = [
   { mark: '03', title: 'На ваших устройствах', body: 'Используйте VPN там, где удобно: на телефоне, планшете или компьютере.' },
 ];
 
-function priceFor(tariff: LandingTariff) {
-  const preferred = tariff.periods.find((period) => period.is_highlighted) || tariff.periods[0];
-  return preferred?.price_label || null;
+function periodLabel(days: number) {
+  if (days === 1) return '1 день';
+  if (days === 30) return '1 месяц';
+  if (days === 90) return '3 месяца';
+  if (days === 120) return '4 месяца';
+  if (days === 180) return '6 месяцев';
+  if (days === 270) return '9 месяцев';
+  if (days === 365) return '12 месяцев';
+  return `${days} дней`;
 }
 
 function Glyph({ children }: { children: string }) {
@@ -23,6 +29,7 @@ function Glyph({ children }: { children: string }) {
 
 export default function PublicLanding() {
   const [light, setLight] = useState(false);
+  const [selectedPeriods, setSelectedPeriods] = useState<Record<number, number>>({});
   const configQuery = useQuery({
     queryKey: ['public-landing-config', LANDING_SLUG],
     queryFn: () => landingApi.getConfig(LANDING_SLUG),
@@ -123,7 +130,31 @@ export default function PublicLanding() {
                 <div className="pl-card-top"><span>PLAN / {String(index + 1).padStart(2, '0')}</span>{tariff.is_highlighted && <b className="pl-plan-badge">POPULAR</b>}</div>
                 <h3>{tariff.name}</h3>
                 <p>{tariff.description || (tariff.device_limit > 0 ? `До ${tariff.device_limit} устройств` : 'Доступ к VPN')}</p>
-                <div className="pl-plan-price">{priceFor(tariff) || 'Подробнее'}<small>{priceFor(tariff) ? ' / выбранный период' : ''}</small></div>
+                {tariff.periods.length > 0 && (() => {
+                const selected = tariff.periods.find((period) => period.days === selectedPeriods[tariff.id])
+                  || [...tariff.periods].sort((a, b) => a.days - b.days)[0];
+                return (
+                  <>
+                    <label className="pl-period-label" htmlFor={`pl-period-${tariff.id}`}>Период подписки</label>
+                    {tariff.periods.length > 1 ? (
+                      <select
+                        className="pl-period-select"
+                        id={`pl-period-${tariff.id}`}
+                        value={selected.days}
+                        onChange={(event) => setSelectedPeriods((current) => ({ ...current, [tariff.id]: Number(event.target.value) }))}
+                      >
+                        {[...tariff.periods].sort((a, b) => a.days - b.days).map((period) => (
+                          <option key={period.days} value={period.days}>{periodLabel(period.days)}</option>
+                        ))}
+                      </select>
+                    ) : (
+                      <div className="pl-period-single">{periodLabel(selected.days)}</div>
+                    )}
+                    <div className="pl-plan-price">{selected.price_label}<small>за {periodLabel(selected.days)}</small></div>
+                  </>
+                );
+              })()}
+              {tariff.periods.length === 0 && <div className="pl-plan-price">Подробнее</div>}
                 <div className="pl-plan-meta"><span>{tariff.traffic_limit_gb > 0 ? `${tariff.traffic_limit_gb} GB трафика` : 'Без указанного лимита трафика'}</span><span>{tariff.device_limit > 0 ? `${tariff.device_limit} устройства` : 'Устройства по условиям тарифа'}</span></div>
                 <a className="pl-plan-link" href={`/buy/${encodeURIComponent(LANDING_SLUG)}`}>Выбрать тариф <span>↗</span></a>
               </article>
