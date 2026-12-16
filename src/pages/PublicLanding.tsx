@@ -1,8 +1,9 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import DOMPurify from 'dompurify';
 import { useTheme } from '@/hooks/useTheme';
 import { useQuery } from '@tanstack/react-query';
 import { landingApi } from '@/api/landings';
+import { fireAnalyticsEvent } from '@/hooks/useAnalyticsCounters';
 import { AsciiOceanBackground } from '@/components/AsciiOceanBackground';
 import { ArrowRightIcon, GlobeIcon, LockIcon, MoonIcon, NetworkIcon, ServerIcon, SunIcon } from '@/components/icons';
 import './public-landing.css';
@@ -35,6 +36,14 @@ export default function PublicLanding() {
   const features = useMemo(() => config?.features ?? [], [config]);
   const title = config?.title?.trim() || 'PRIVATE BY\nDESIGN.';
   const subtitle = config?.subtitle?.trim() || 'Личное VPN-подключение. Ваш трафик — по защищённому маршруту. Без лишних действий и непонятных условий.';
+  const viewGoalFired = useRef(false);
+  useEffect(() => {
+    if (!config || viewGoalFired.current) return;
+    if (config.analytics_view_enabled && config.analytics_view_goal?.trim()) {
+      fireAnalyticsEvent(config.analytics_view_goal.trim());
+    }
+    viewGoalFired.current = true;
+  }, [config?.analytics_view_enabled, config?.analytics_view_goal]);
   useEffect(() => {
     if (!config) return;
     const previousTitle = document.title;
