@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { useTheme } from '@/hooks/useTheme';
 import { useQuery } from '@tanstack/react-query';
 import { landingApi } from '@/api/landings';
+import { AsciiOceanBackground } from '@/components/AsciiOceanBackground';
 import { ArrowRightIcon, GlobeIcon, LockIcon, MoonIcon, ServerIcon, SunIcon } from '@/components/icons';
 import './public-landing.css';
 
@@ -21,74 +22,6 @@ function periodLabel(days: number) {
   if (days === 365) return '12 месяцев';
   return `${days} дней`;
 }
-const KOI_GLYPHS = ' .,:;+=*xX#%@';
-function KoiBackground() {
-  const canvasRef = useRef<HTMLCanvasElement>(null);
-  useEffect(() => {
-    const canvas = canvasRef.current;
-    const ctx = canvas?.getContext('2d');
-    const page = canvas?.parentElement;
-    if (!canvas || !ctx || !page) return;
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    let raf = 0, width = 0, height = 0, dpr = 1;
-    const resize = () => {
-      width = page.clientWidth;
-      height = Math.max(page.scrollHeight, window.innerHeight);
-      dpr = Math.min(window.devicePixelRatio || 1, 1.5);
-      canvas.width = Math.floor(width * dpr);
-      canvas.height = Math.floor(height * dpr);
-      canvas.style.width = width + 'px';
-      canvas.style.height = height + 'px';
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    };
-    resize();
-    const observer = new ResizeObserver(resize);
-    observer.observe(page);
-    const fish = [
-      { y: .18, size: 1.05, speed: .00010, phase: 0, dir: 1 },
-      { y: .39, size: .78, speed: .000075, phase: 2.2, dir: -1 },
-      { y: .68, size: .92, speed: .000085, phase: 4.1, dir: 1 },
-      { y: .88, size: .68, speed: .00006, phase: 1.1, dir: -1 },
-    ];
-    const drawFish = (item: typeof fish[number], time: number) => {
-      const travel = ((time * item.speed + item.phase / 6.28) % 1);
-      const x = (item.dir > 0 ? -.18 + travel * 1.36 : 1.18 - travel * 1.36) * width;
-      const y = (item.y + Math.sin(time * .00035 + item.phase) * .045) * height;
-      const scale = Math.max(34, Math.min(width * .22, 210)) * item.size;
-      ctx.save();
-      ctx.translate(x, y);
-      ctx.scale(item.dir * scale / 180, scale / 100);
-      ctx.font = '12px "Kibernetyk Mono", monospace';
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
-      for (let row = -13; row <= 13; row++) {
-        for (let col = -27; col <= 27; col++) {
-          const nx = col / 27, ny = row / 13;
-          const body = (nx * nx) / .78 + (ny * ny) / .72;
-          const tail = nx < -.72 && Math.abs(ny) < (1 - Math.abs(nx)) * .9;
-          const head = nx > .72 && Math.abs(ny) < .24;
-          const fin = Math.abs(nx) < .2 && Math.abs(ny) > .62 && Math.abs(ny) < .95;
-          if (body > 1 && !tail && !head && !fin) continue;
-          const shimmer = Math.sin(col * .55 + row * .8 + time * .002 + item.phase);
-          const glyphIndex = Math.max(1, Math.min(KOI_GLYPHS.length - 1, Math.floor((shimmer + 1) * 4.8)));
-          ctx.fillStyle = head ? 'rgba(207,185,255,.9)' : fin ? 'rgba(183,239,205,.55)' : 'rgba(191,174,245,' + (.17 + (1 - Math.min(1, body)) * .42) + ')';
-          const glyph = head ? '◉' : tail ? (row < 0 ? '/' : '\\') : fin ? '~' : KOI_GLYPHS[glyphIndex];
-          ctx.fillText(glyph, col * 5.8, row * 6.3);
-        }
-      }
-      ctx.restore();
-    };
-    const draw = (time: number) => {
-      ctx.clearRect(0, 0, width, height);
-      fish.forEach((item) => drawFish(item, reduced ? 1800 : time));
-      if (!reduced) raf = requestAnimationFrame(draw);
-    };
-    draw(1800);
-    if (!reduced) raf = requestAnimationFrame(draw);
-    return () => { cancelAnimationFrame(raf); observer.disconnect(); };
-  }, []);
-  return <canvas ref={canvasRef} className="pl-koi-canvas" aria-hidden="true" />;
-}
 export default function PublicLanding() {
   const { theme, toggleTheme, canToggle } = useTheme();
   const light = theme === 'light';
@@ -98,7 +31,7 @@ export default function PublicLanding() {
   const title = config?.title?.trim() || 'PRIVATE BY\nDESIGN.';
   const subtitle = config?.subtitle?.trim() || 'Личное VPN-подключение. Ваш трафик — по защищённому маршруту. Без лишних действий и непонятных условий.';
   return <main className={`public-landing ${light ? 'pl-light' : 'pl-dark'}`}>
-    <KoiBackground />
+    <AsciiOceanBackground theme={light ? "light" : "dark"} />
     <div className="pl-grain" aria-hidden="true" />
     <header className="pl-topbar">
       <a className="pl-logo" href="/" aria-label="MDPN"><span className="pl-logo-glyph">M<span>_</span></span><span>MDPN</span></a>
