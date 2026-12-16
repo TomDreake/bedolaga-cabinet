@@ -1,4 +1,5 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
+import DOMPurify from 'dompurify';
 import { useTheme } from '@/hooks/useTheme';
 import { useQuery } from '@tanstack/react-query';
 import { landingApi } from '@/api/landings';
@@ -34,6 +35,30 @@ export default function PublicLanding() {
   const features = useMemo(() => config?.features ?? [], [config]);
   const title = config?.title?.trim() || 'PRIVATE BY\nDESIGN.';
   const subtitle = config?.subtitle?.trim() || 'Личное VPN-подключение. Ваш трафик — по защищённому маршруту. Без лишних действий и непонятных условий.';
+  useEffect(() => {
+    if (!config) return;
+    const previousTitle = document.title;
+    const nextTitle = config.meta_title?.trim() || config.title?.trim();
+    if (nextTitle) document.title = nextTitle;
+
+    let descriptionMeta = document.querySelector('meta[name="description"]') as HTMLMetaElement | null;
+    const createdMeta = !descriptionMeta;
+    if (!descriptionMeta) {
+      descriptionMeta = document.createElement('meta');
+      descriptionMeta.name = 'description';
+      document.head.appendChild(descriptionMeta);
+    }
+    const previousDescription = descriptionMeta.content;
+    if (config.meta_description?.trim()) descriptionMeta.content = config.meta_description.trim();
+
+    return () => {
+      document.title = previousTitle;
+      if (descriptionMeta) {
+        if (createdMeta) descriptionMeta.remove();
+        else descriptionMeta.content = previousDescription;
+      }
+    };
+  }, [config?.meta_title, config?.meta_description, config?.title]);
   return <main className={`public-landing ${light ? 'pl-light' : 'pl-dark'}`}>
     <AsciiOceanBackground theme={light ? "light" : "dark"} />
     <div className="pl-grain" aria-hidden="true" />
@@ -55,6 +80,6 @@ export default function PublicLanding() {
       {configQuery.isLoading ? <div className="pl-empty">ЗАГРУЖАЕМ ДОСТУПНЫЕ ТАРИФЫ…</div> : configQuery.isError ? <div className="pl-empty"><b>НЕ УДАЛОСЬ ЗАГРУЗИТЬ ТАРИФЫ</b><p>Попробуйте обновить страницу или войдите в кабинет.</p><a href="/login">ОТКРЫТЬ КАБИНЕТ ↗</a></div> : tariffs.length ? <div className="pl-tariff-list">{tariffs.map((tariff, index) => { const periods = [...tariff.periods].sort((a,b) => a.days-b.days); const selected = periods.find((period) => period.days === selectedPeriods[tariff.id]) || periods[0]; return <article className={`pl-tariff-row ${tariff.is_highlighted ? 'is-featured' : ''}`} key={tariff.id}><div className="pl-tariff-index">0{index + 1}</div><div className="pl-tariff-name"><h3>{tariff.name}{tariff.is_highlighted && <small className="pl-tariff-badge">РЕКОМЕНДУЕМ</small>}</h3>{tariff.description && <p>{tariff.description}</p>}</div><div className="pl-tariff-specs"><span>{tariff.traffic_limit_gb > 0 ? `${tariff.traffic_limit_gb} GB` : 'UNLIMITED'}</span><span>{tariff.device_limit > 0 ? `${tariff.device_limit} DEVICES` : 'DEVICES: PLAN'}</span></div><div className="pl-tariff-period">{selected ? <><label htmlFor={`pl-period-${tariff.id}`}>PERIOD</label>{periods.length > 1 ? <select id={`pl-period-${tariff.id}`} value={selected.days} onChange={(e) => setSelectedPeriods((current) => ({...current,[tariff.id]:Number(e.target.value)}))}>{periods.map((period) => <option key={period.days} value={period.days}>{periodLabel(period.days)}</option>)}</select> : <span>{periodLabel(selected.days)}</span>}</> : <span>Срок не настроен</span>}</div><div className="pl-tariff-price">{selected && <>{selected.original_price_label && selected.original_price_kopeks != null && selected.original_price_kopeks > selected.price_kopeks && <span className="pl-tariff-old-price">{selected.original_price_label}</span>}<span>{selected.price_label}</span>{selected.discount_percent != null && selected.discount_percent > 0 && <small className="pl-discount-badge">−{selected.discount_percent}%</small>}{selected.is_highlighted && <small className="pl-period-badge">ВЫГОДНЫЙ ПЕРИОД</small>}</>}{!selected && '—'}</div><a className="pl-tariff-buy" href={`/buy/${encodeURIComponent(LANDING_SLUG)}?tariff_id=${tariff.id}&period_days=${selected?.days ?? 0}`} aria-disabled={!selected}>↗</a></article>; })}</div> : <div className="pl-empty">ТАРИФЫ ПОКА НЕ ОПУБЛИКОВАНЫ</div>}
     </section>
     <section className="pl-protocol" id="start"><div className="pl-section-tag">04 — ПРОТОКОЛ ПОДКЛЮЧЕНИЯ</div><h2>Три шага.<br /><em>И ты в сети.</em></h2><div className="pl-protocol-steps"><div><b>01</b><h3>Выбери доступ</h3><p>Срок подписки и число устройств.</p></div><div><b>02</b><h3>Заверши оплату</h3><p>Выбери удобный способ на странице оформления.</p></div><div><b>03</b><h3>Подключись</h3><p>Настройки и инструкции будут в личном кабинете.</p></div></div><a href="/login" className="pl-final-link">ОТКРЫТЬ ЛИЧНЫЙ КАБИНЕТ <ArrowRightIcon className="pl-icon" /></a></section>
-    <footer className="pl-footer"><a className="pl-logo" href="/" aria-label="mфn"><img src="/brand/mdpn-logo.png" alt="mфn" /></a><div className="pl-footer-links"><a href="/privacy">Конфиденциальность</a><a href="/offer">Условия использования</a><a href="/login">Личный кабинет</a></div><span>© {new Date().getFullYear()} mфn / PRIVATE NETWORK</span></footer>
+    <footer className="pl-footer"><a className="pl-logo" href="/" aria-label="mфn"><img src="/brand/mdpn-logo.png" alt="mфn" /></a><div className="pl-footer-links"><a href="/privacy">Конфиденциальность</a><a href="/offer">Условия использования</a><a href="/login">Личный кабинет</a></div>{config?.footer_text?.trim() && <div className="pl-footer-managed" dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(config.footer_text) }} />}<span>© {new Date().getFullYear()} mфn / PRIVATE NETWORK</span></footer>
   </main>;
 }
