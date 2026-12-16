@@ -8,9 +8,9 @@ import './public-landing.css';
 const LANDING_SLUG = import.meta.env.VITE_PUBLIC_LANDING_SLUG || 'mdpn';
 
 const features = [
-  { mark: '01', title: 'Связь без лишних границ', body: 'Подключайтесь к нужным ресурсам в дороге, дома и в общественных сетях.' },
-  { mark: '02', title: 'Ваш трафик — ваше дело', body: 'Зашифрованное соединение помогает защитить данные в пути.' },
-  { mark: '03', title: 'На ваших устройствах', body: 'Используйте VPN там, где удобно: на телефоне, планшете или компьютере.' },
+  { mark: '01', title: 'Защита соединения', body: 'VPN создаёт защищённый канал между вашим устройством и VPN-сервером.' },
+  { mark: '02', title: 'Доступ к нужным ресурсам', body: 'Подключайтесь к интернет-ресурсам через VPN, когда находитесь дома, в поездке или в общественной сети.' },
+  { mark: '03', title: 'Подключение устройств', body: 'Количество устройств зависит от выбранного тарифа. Условия каждого тарифа указаны ниже.' },
 ];
 
 function periodLabel(days: number) {
@@ -43,12 +43,10 @@ export default function PublicLanding() {
   return (
     <main className={`public-landing ${light ? 'pl-light' : 'pl-dark'}`}>
       <div className="pl-noise" aria-hidden="true" />
-      <div className="pl-ascii" aria-hidden="true">
-        <span>01001101 01000100 01010000 01001110</span>
-        <span>░▒▓█░▒▓█░▒▓█░▒▓█░▒▓█░▒▓█</span>
-        <span>01010110 01010000 01001110 01000001</span>
-        <span>█▓▒░█▓▒░█▓▒░█▓▒░█▓▒░█▓▒░</span>
-        <span>01001110 01000101 01010100 01010111</span>
+      <div className="pl-koi-field" aria-hidden="true">
+        <pre className="pl-koi pl-koi-one">{`      _.-="""""=-._\n   .-"  ><(((°>    "-.\n  /   ><(((°>          \\\n  \\      ><(((°>      /\n   "-._          _.-"\n       ""------""`}</pre>
+        <pre className="pl-koi pl-koi-two">{`      .-"""-._\n  ><(((*>    "-.\n       ><(((*>   \\\n  .-"             /\n  "-._       _.-"\n      ""---""`}</pre>
+        <pre className="pl-koi pl-koi-three">{`   ><(((°>  ><(((°>\n       ~  ~  ~  ~`}</pre>
       </div>
 
       <header className="pl-header">
@@ -71,35 +69,28 @@ export default function PublicLanding() {
 
       <section className="pl-hero">
         <div className="pl-hero-copy">
-          <div className="pl-eyebrow"><span className="pl-live-dot" /> PRIVATE CONNECTION / 2026</div>
+          <div className="pl-eyebrow"><span className="pl-live-dot" /> MDPN · VPN-СЕРВИС</div>
           <h1>{title.split('\n').map((line, index) => <span key={index}>{line}{index === 0 && title.includes('\n') ? <br /> : null}</span>)}</h1>
           <p className="pl-lead">{subtitle}</p>
           <div className="pl-hero-actions">
             <a className="pl-primary-button" href={tariffs.length ? '#plans' : '/login'}>Подключиться <ArrowRightIcon className="h-4 w-4" /></a>
             <a className="pl-secondary-button" href="#features">Изучить возможности <ChevronDownIcon className="h-4 w-4" /></a>
           </div>
-          <div className="pl-hero-note"><ShieldIcon className="pl-pixel h-4 w-4" /> Минимум действий. Больше контроля.</div>
         </div>
         <div className="pl-hero-art" aria-label="Абстрактная схема защищённого соединения">
-          <div className="pl-orbit pl-orbit-one" />
-          <div className="pl-orbit pl-orbit-two" />
-          <div className="pl-orbit pl-orbit-three" />
-          <div className="pl-core"><span>m.</span><small>SECURE<br />TUNNEL</small></div>
-          <div className="pl-float-tag pl-tag-top"><i /> CONNECTION / ENCRYPTED</div>
-          <div className="pl-float-tag pl-tag-bottom">NODE_ <b>ACTIVE</b></div>
-          <div className="pl-crosshair pl-crosshair-a">+</div>
-          <div className="pl-crosshair pl-crosshair-b">+</div>
+          <div className="pl-glass-device"><ShieldIcon className="pl-glyph h-10 w-10" /><strong>MDPN</strong><span>Защищённое VPN-подключение</span></div>
+          <div className="pl-glass-orbit pl-glass-orbit-a" /><div className="pl-glass-orbit pl-glass-orbit-b" />
         </div>
-        <div className="pl-hero-index"><span>01 — 04</span><span>SCROLL TO EXPLORE ↓</span></div>
+        
       </section>
 
-      <section className="pl-trust-strip" aria-label="Ключевые свойства">
-        <span>DESIGNED FOR EVERYDAY PRIVACY</span><i /> <span>NO-NONSENSE EXPERIENCE</span><i /> <span>YOUR CONNECTION, YOUR RULES</span>
+      <section className="pl-facts-strip" aria-label="Как устроен сервис">
+        <div><strong>VPN</strong><span>защищённое соединение</span></div><div><strong>Тарифы</strong><span>стоимость и сроки до покупки</span></div><div><strong>Кабинет</strong><span>управление доступом и подпиской</span></div>
       </section>
 
       <section className="pl-section" id="features">
         <div className="pl-section-heading">
-          <div><div className="pl-eyebrow">01 / ПОЧЕМУ MDPN</div><h2>Технологии,<br /><em>которые не мешают.</em></h2></div>
+          <div><div className="pl-eyebrow">ВОЗМОЖНОСТИ СЕРВИСА</div><h2>Для чего нужен<br /><em>MDPN.</em></h2></div>
           <p>Всё важное для комфортного подключения — в понятном и аккуратном интерфейсе.</p>
         </div>
         <div className="pl-feature-grid">
@@ -116,8 +107,8 @@ export default function PublicLanding() {
 
       <section className="pl-plan-section" id="plans">
         <div className="pl-section-heading">
-          <div><div className="pl-eyebrow">02 / ДОСТУП</div><h2>Выберите свой<br /><em>ритм подключения.</em></h2></div>
-          <p>Актуальные условия и стоимость загружаются из настроек вашего кабинета.</p>
+          <div><div className="pl-eyebrow">ТАРИФЫ И СТОИМОСТЬ</div><h2>Выберите<br /><em>подходящий тариф.</em></h2></div>
+          <p>Сравните срок подписки, стоимость и число устройств. Выбранные условия будут переданы на страницу покупки.</p>
         </div>
         {configQuery.isLoading ? (
           <div className="pl-loading">ЗАГРУЖАЕМ ДОСТУПНЫЕ ТАРИФЫ <span>···</span></div>
@@ -169,16 +160,22 @@ export default function PublicLanding() {
       </section>
 
       <section className="pl-connect-section" id="connection">
-        <div className="pl-connect-panel pl-glass-card">
-          <div className="pl-connect-copy"><div className="pl-eyebrow">03 / НАЧАТЬ ПРОСТО</div><h2>Ваш следующий<br /><em>шаг — подключение.</em></h2><p>Войдите в личный кабинет, чтобы выбрать тариф, оформить доступ и настроить устройства.</p><a className="pl-primary-button" href="/login">Перейти в кабинет <ArrowRightIcon className="h-4 w-4" /></a></div>
-          <div className="pl-connect-visual"><div className="pl-pixel-window"><div className="pl-window-bar"><i /><i /><i /><span>MDPN://CONNECT</span></div><div className="pl-window-content"><span className="pl-terminal-muted">› initializing secure session</span><span>› routing traffic<span className="pl-terminal-ok"> [ READY ]</span></span><span>› privacy mode<span className="pl-terminal-ok"> [ ON ]</span></span><b>_</b></div></div><div className="pl-connect-caption">SYSTEM STATUS / READY TO CONNECT</div></div>
+        <div className="pl-section-heading">
+          <div><div className="pl-eyebrow">КАК ПОДКЛЮЧИТЬСЯ</div><h2>Три шага<br /><em>до подключения.</em></h2></div>
+          <p>Покупка и управление подпиской проходят через личный кабинет.</p>
         </div>
+        <div className="pl-steps-grid">
+          <article className="pl-glass-card pl-step-card"><span>01</span><h3>Выберите тариф</h3><p>Укажите подходящий срок подписки и проверьте число доступных устройств.</p></article>
+          <article className="pl-glass-card pl-step-card"><span>02</span><h3>Оформите доступ</h3><p>Перейдите к покупке и выберите доступный способ оплаты.</p></article>
+          <article className="pl-glass-card pl-step-card"><span>03</span><h3>Настройте устройство</h3><p>Откройте личный кабинет, чтобы получить данные и инструкции для подключения.</p></article>
+        </div>
+        <a className="pl-primary-button pl-connect-login" href="/login">Открыть личный кабинет <ArrowRightIcon className="h-4 w-4" /></a>
       </section>
 
       <footer className="pl-footer">
         <a className="pl-brand" href="/"><span className="pl-brand-mark">m<span>.</span></span><span>mdpn</span></a>
-        <span>PRIVATE BY DESIGN.</span>
-        <div><a href="/privacy">Конфиденциальность</a><a href="/offer">Условия</a><a href="/login">Кабинет</a></div>
+        
+        <div><a href="/privacy">Политика конфиденциальности</a><a href="/offer">Условия</a><a href="/login">Кабинет</a></div>
         <small>© {new Date().getFullYear()} MDPN</small>
       </footer>
     </main>
