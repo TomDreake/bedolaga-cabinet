@@ -145,3 +145,26 @@
 .pl-topbar{background:rgba(7,9,16,.42)}
 .pl-light .pl-topbar{background:rgba(235,235,242,.5)}
 @media(prefers-reduced-motion:reduce){.pl-ascii-ocean{visibility:hidden}}
+
+/* Header navigation and unified mфn wordmark */
+.pl-logo{gap:0;letter-spacing:0}
+.pl-wordmark{display:inline-block;color:var(--text);font-size:25px;font-weight:700;letter-spacing:-.075em;line-height:1}
+.pl-nav{display:flex;align-items:center;justify-content:center;gap:clamp(16px,2.7vw,42px);margin:0 auto}
+.pl-nav a{position:relative;padding:9px 0;color:var(--muted);font-size:9px;letter-spacing:.1em;white-space:nowrap;transition:color .2s}
+.pl-nav a:after{content:"";position:absolute;left:0;right:100%;bottom:2px;height:1px;background:var(--accent);transition:right .25s}
+.pl-nav a:hover{color:var(--text)}
+.pl-nav a:hover:after{right:0}
+.pl-protocol:after{content:"mфn"}
+@media(max-width:950px){
+ .pl-topbar{gap:16px}
+ .pl-nav{gap:15px}
+ .pl-nav a{font-size:8px}
+}
+@media(max-width:640px){
+ .pl-topbar{height:auto;min-height:60px;padding:11px 5%;display:flex;flex-wrap:wrap;row-gap:10px}
+ .pl-wordmark{font-size:24px}
+ .pl-nav{order:3;width:100%;margin:0;justify-content:flex-start;gap:23px;overflow-x:auto;scrollbar-width:none;padding:1px 0 3px}
+ .pl-nav::-webkit-scrollbar{display:none}
+ .pl-nav a{font-size:8px}
+ .pl-topbar-actions{margin-left:auto}
+}
