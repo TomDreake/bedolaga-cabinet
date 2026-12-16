@@ -208,6 +208,8 @@ interface SharkShape {
   ridges?: boolean;
   /** Pale spots on a lattice, sized to the raster so each is one cell. */
   spots?: boolean;
+  koi?: boolean;
+  fanTail?: boolean;
 }
 
 const SHAPES: Record<SharkKind, SharkShape> = {
@@ -363,6 +365,28 @@ const SHAPES: Record<SharkKind, SharkShape> = {
   },
   // Whale shark: a broad flat wedge cut straight across at the mouth, ridges down the back, pale spots on a
   // lattice, long swept pectorals and a crescent tail. Cool blue-grey from above. Ported from haj's whale.ts.
+  koi: {
+    halfWidth: (s) => {
+      if (s < 0.08) return 0.055 * Math.pow(Math.sin((s / 0.08) * Math.PI / 2), 0.8);
+      if (s < 0.25) return 0.055 + 0.065 * smoothstep(0.08, 0.25, s);
+      if (s < 0.62) return 0.12 - 0.012 * smoothstep(0.25, 0.62, s);
+      if (s < 0.84) return 0.108 * (1 - smoothstep(0.62, 0.84, s)) + 0.018;
+      return 0.018 * (1 - smoothstep(0.84, 1, s)) + 0.002;
+    },
+    pectoral: [0.2, 0.38, 0.48, 0.23],
+    falcate: false,
+    pelvic: [0.57, 0.64, 0.68, 0.075],
+    caudal: 0,
+    fanTail: true,
+    dorsal: [0.38, 0.52],
+    dorsalAcross: 0.16,
+    secondDorsal: [0.7, 0.74],
+    eye: [0.045, 0.075],
+    eyeAcross: 0.78,
+    gills: [0.12, 0.2],
+    koi: true,
+    tint: [1.7, 0.58, 0.18],
+  },
   whale: {
     halfWidth: whaleHalfWidth,
     flatHead: true,
@@ -466,6 +490,11 @@ export class AsciiRenderer {
   private arcTotal = 1;
   private shape = SHAPES.classic;
   private sharkId = 0;
+  private koi: Shark = {
+    id: 99, kind: "koi", length: 210, nodes: new Float32Array(SHARK_NODES * 2),
+    heading: 0, speed: 42, phase: 0, turn: 0, hunger: 0, wander: 0,
+    orbitDir: 1, orbitRadius: 0, target: null, retargetAt: 0, depth: 1,
+  };
   private finTipLeft = 0;
   private finTipRight = 0;
   // Scratch outputs of sampleShark(), to avoid allocating per sample.
@@ -587,7 +616,7 @@ export class AsciiRenderer {
       this.sharkFlag.fill(0);
       this.sharkShadow.fill(0);
     } else {
-      this.rasterizeSharks(world.sharks, t);
+      this.updateKoi(t);\n      this.rasterizeSharks([...world.sharks, this.koi], t);
     }
     this.depositWake(world);
     this.diffuse(dt);
@@ -777,7 +806,7 @@ export class AsciiRenderer {
       const facing = (bestNx * -0.6 + bestNy * -0.8) * across;
       let shade = 0.58 - across * across * 0.42 + facing * 0.26;
       let flag = FLAG_BODY;
-      const spot = shape.spots ? this.spotted(s, a * bestSign, L) : 0;
+      const spot = shape.spots ? this.spotted(s, a * bestSign, L) : shape.koi && this.koiPattern(s, a * bestSign, L) ? FLAG_SPOT : 0;
       if (shape.mouth && s < shape.mouth && across < 0.86) {
         // The mouth: a pale line across the front of the head.
         flag = FLAG_MOUTH;
@@ -836,7 +865,7 @@ export class AsciiRenderer {
       this.hitShade = 0.36;
       return true;
     }
-    if (shape.lobes) {
+    if (shape.fanTail && s > 0.84) {\n      const fan = inTriangle(u, a, L * 0.84, 0, L, L * 0.16, L * 0.98, 0) || inTriangle(u, a, L * 0.84, 0, L, -L * 0.16, L * 0.98, 0);\n      if (fan) { this.hitFlag = FLAG_FIN; this.hitShade = 0.32 + 0.2 * (1 - Math.abs(a) / (L * 0.16)); return true; }\n    }\n    if (shape.lobes) {
       const lobe = bestSign > 0 ? shape.lobes.upper : shape.lobes.lower;
       if (inLobe(s, a / L, lobe)) {
         this.hitFlag = FLAG_FIN;
@@ -869,7 +898,7 @@ export class AsciiRenderer {
     return head ? FLAG_FLECK : FLAG_SPOT;
   }
 
-  /** Whether a body point (s along, v across) falls on a dark marking. */
+  private koiPattern(s: number, v: number, L: number) {\n    if (s < 0.16 || s > 0.78) return false;\n    const across = Math.abs(v) / (this.shape.halfWidth(s) * L);\n    const patch = Math.sin(s * 31 + Math.sin(v / L * 19) * 1.7) + Math.cos(v / L * 28 - s * 13);\n    return patch > 1.05 && across < 0.78;\n  }\n\n  /** Whether a body point (s along, v across) falls on a dark marking. */
   private marked(s: number, v: number, L: number, across: number) {
     if (this.shape === SHAPES.tiger) {
       // Wavy vertical bars over the back half, fading out toward the head.
@@ -1003,7 +1032,7 @@ export class AsciiRenderer {
     }
   }
 
-  private drawSharks(t: number) {
+  private koiTone(level: number) {\n    const k = clamp(level / 255, 0, 1);\n    if (this.palette.bg === "#000") {\n      const shade = 0.22 + k * 0.78;\n      return `rgb(${Math.round(112 + 143 * shade)},${Math.round(35 + 116 * shade)},${Math.round(12 + 48 * shade)})`;\n    }\n    const shade = 0.18 + k * 0.82;\n    return `rgb(${Math.round(92 + 163 * shade)},${Math.round(30 + 120 * shade)},${Math.round(12 + 54 * shade)})`;\n  }\n\n  private drawSharks(t: number) {
     const { ctx, cols, rows, cw, ch, sharkFlag, sharkShade, sharkKey, sharkDepth, sharkKind, palette, stage } = this;
     const n = cols * rows;
     for (let i = 0; i < n; i++) {
@@ -1016,7 +1045,7 @@ export class AsciiRenderer {
       const key = sharkKey[i];
       const shade = sharkShade[i];
       const dim = 0.7 + 0.3 * sharkDepth[i];
-      const [tr, tg, tb] = SHAPES[KINDS[sharkKind[i]]].tint;
+      const kind = KINDS[sharkKind[i]];\n      const [tr, tg, tb] = SHAPES[kind].tint;\n      const isKoi = kind === "koi";
 
       // Colours re-roll on a staggered clock so the hide shimmers.
       const tick = Math.floor(t * 2.4 + (key % 997) / 97);
@@ -1064,18 +1093,18 @@ export class AsciiRenderer {
       if (stage === "silhouette") level = 150;
       level *= dim;
       // Tinted per species; the classic tint is a cool blue-grey, like a back seen through deep water.
-      ctx.fillStyle = palette.tone(level, tr, tg, tb);
+      ctx.fillStyle = isKoi ? this.koiTone(level) : palette.tone(level, tr, tg, tb);
       ctx.fillRect(x + 1, y + 1, cw - 1, ch - 1);
       if (stage !== "full") continue;
 
       let color: string;
       if (flag === FLAG_EYE) color = palette.eye;
       else if (flag === FLAG_MARK) color = palette.tone(70, tr, tg, tb);
-      else if (flag === FLAG_SPOT || flag === FLAG_FLECK) color = palette.spot;
+      else if (flag === FLAG_SPOT || flag === FLAG_FLECK) color = isKoi ? (palette.bg === "#000" ? "#ffe2bd" : "#fff0df") : palette.spot;
       else if (flag === FLAG_MOUTH) color = palette.mouth;
       else if (palette.accents.length && roll < 0.09) color = palette.accents[key % palette.accents.length];
       else if (roll < 0.13) color = palette.fleck;
-      else color = shade > 0.55 ? palette.glyphLit : palette.glyphShadow;
+      else color = isKoi ? (shade > 0.55 ? "#35170d" : "#54210f") : shade > 0.55 ? palette.glyphLit : palette.glyphShadow;
       ctx.fillStyle = color;
       ctx.fillText(glyph, x + cw / 2, y + ch / 2 + 1);
     }
