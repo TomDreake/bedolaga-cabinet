@@ -1091,12 +1091,12 @@ export class AsciiRenderer {
 
   private koiTone(level: number) {
     const k = clamp(level / 255, 0, 1);
-    const shade = 0.22 + k * 0.78;
-    // Bright orange body with warm white highlights in both page themes.
+    const shade = 0.28 + k * 0.72;
+    // Highly saturated vivid orange; retain luminance variation for ASCII volume.
     if (this.palette.bg === "#000") {
-      return `rgb(${Math.round(150 + 105 * shade)},${Math.round(48 + 178 * shade)},${Math.round(12 + 224 * shade)})`;
+      return `rgb(255,${Math.round(76 + 82 * shade)},${Math.round(2 + 8 * shade)})`;
     }
-    return `rgb(${Math.round(145 + 110 * shade)},${Math.round(44 + 190 * shade)},${Math.round(8 + 231 * shade)})`;
+    return `rgb(255,${Math.round(68 + 88 * shade)},${Math.round(0 + 7 * shade)})`;
   }
 
   private drawSharks(t: number) {
