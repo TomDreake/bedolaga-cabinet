@@ -347,3 +347,9 @@ html:has(.public-landing){scroll-behavior:smooth}
   .pl-tariff-period{align-self:center}
   .pl-tariff-period label{line-height:1.2;margin-bottom:8px}
 }
+
+
+/* Pricing headline: prevent large desktop display lines from colliding. */
+@media(min-width:641px){
+  .pl-pricing-head h2{line-height:1.04}
+}
