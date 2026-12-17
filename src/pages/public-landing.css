@@ -427,3 +427,35 @@ html:has(.public-landing){scroll-behavior:smooth}
   .pl-tariff-price{grid-column:2;grid-row:3;font-size:23px}
   .pl-tariff-buy{grid-column:3;grid-row:1/4;width:34px;height:34px}
 }
+
+
+/* Fine alignment: tariff icon and title share a centered line; metadata values share a baseline. */
+.pl-tariff-name h3{align-items:center;line-height:1.1}
+.pl-tariff-title{display:inline-flex;align-items:center;gap:9px;line-height:1.1}
+.pl-tariff-icon{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;line-height:1;font-size:.88em;transform:translateY(-.035em)}
+.pl-tariff-meta{align-items:start}
+.pl-tariff-specs{
+  grid-template-rows:1.2em 1.2em;
+  gap:8px;
+  line-height:1.2;
+}
+.pl-tariff-specs>span{display:flex;align-items:center;min-height:1.2em;line-height:1.2}
+.pl-tariff-period{
+  grid-template-rows:1.2em 1.2em;
+  row-gap:8px;
+  line-height:1.2;
+}
+.pl-tariff-period label{height:1.2em;line-height:1.2;margin:0;display:flex;align-items:flex-start}
+.pl-tariff-period select{
+  display:block;
+  box-sizing:border-box;
+  height:1.2em;
+  min-height:1.2em;
+  padding:0 18px 0 0;
+  line-height:1.2;
+}
+.pl-tariff-period>span{display:flex;align-items:center;min-height:1.2em;line-height:1.2}
+@media(max-width:640px){
+  .pl-tariff-title{gap:5px}
+  .pl-tariff-period select{height:1.2em;min-height:1.2em;padding:0 16px 0 0}
+}
