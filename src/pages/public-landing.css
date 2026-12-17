@@ -346,36 +346,84 @@ html:has(.public-landing){scroll-behavior:smooth}
   .pl-pricing-head h2{line-height:1.04}
 }
 
-
-/* Desktop tariff rows: preserve natural title wrapping and align metadata from the same top edge. */
-@media(min-width:641px){
-  .pl-tariff-name h3{display:block;white-space:normal}
-  .pl-tariff-specs,.pl-tariff-period{align-self:start;margin-top:0}
+/* Unified tariff row structure across desktop, tablet and mobile. */
+.pl-tariff-row{
+  display:grid;
+  grid-template-columns:48px minmax(240px,1.25fr) minmax(280px,1.35fr) minmax(110px,.65fr) 54px;
+  gap:clamp(12px,1.5vw,22px);
+  align-items:center;
 }
-
-
-/* Desktop tariff grid: stable columns, shared top alignment, no featured-row reflow. */
-@media(min-width:1200px){
+.pl-tariff-row:hover,.pl-tariff-row.is-featured{
+  padding-left:10px;
+  padding-right:10px;
+}
+.pl-tariff-name{min-width:0}
+.pl-tariff-name h3{
+  display:flex;
+  align-items:center;
+  flex-wrap:nowrap;
+  gap:10px;
+  min-width:0;
+  margin:0 0 9px;
+  white-space:nowrap;
+  font-size:clamp(17px,2vw,32px);
+}
+.pl-tariff-title{flex:0 1 auto;min-width:0;white-space:nowrap}
+.pl-tariff-badge{flex:0 0 auto;margin:0;font-size:clamp(6px,.55vw,8px)}
+.pl-tariff-meta{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  gap:clamp(12px,1.4vw,22px);
+  align-items:start;
+  min-width:0;
+}
+.pl-tariff-specs{
+  display:grid;
+  grid-template-rows:1.2em 1.2em;
+  align-content:start;
+  gap:8px;
+  min-width:0;
+  line-height:1.2;
+}
+.pl-tariff-period{
+  display:grid;
+  grid-template-rows:1.2em auto;
+  align-content:start;
+  min-width:0;
+}
+.pl-tariff-period label{height:1.2em;line-height:1.2;margin:0 0 8px}
+.pl-tariff-period select,.pl-tariff-period>span{margin:0;min-width:0}
+@media(max-width:950px) and (min-width:641px){
   .pl-tariff-row{
-    grid-template-columns:50px minmax(300px,1.65fr) minmax(155px,.9fr) minmax(155px,.9fr) minmax(135px,.7fr) 54px;
-    gap:18px;
+    grid-template-columns:34px minmax(180px,1fr) minmax(240px,1.2fr) minmax(90px,.55fr) 42px;
+    gap:10px;
+    padding-left:6px;
+    padding-right:6px;
+  }
+  .pl-tariff-row:hover,.pl-tariff-row.is-featured{padding-left:6px;padding-right:6px}
+  .pl-tariff-name h3{font-size:clamp(16px,2.2vw,22px);gap:6px}
+  .pl-tariff-meta{gap:10px}
+  .pl-tariff-specs{font-size:8px}
+  .pl-tariff-period label{font-size:8px}
+}
+@media(max-width:640px){
+  .pl-tariff-row{
+    grid-template-columns:28px minmax(0,1fr) 36px;
+    grid-template-rows:auto auto auto;
+    gap:12px 9px;
     align-items:start;
-    padding:26px 10px;
+    padding:22px 2px;
   }
-  .pl-tariff-row:hover,.pl-tariff-row.is-featured{
-    padding-left:10px;
-    padding-right:10px;
-  }
-  .pl-tariff-name h3{
-    display:flex;
-    align-items:center;
-    flex-wrap:wrap;
-    gap:8px;
-    white-space:normal;
-  }
-  .pl-tariff-badge{margin-left:0}
-  .pl-tariff-specs,.pl-tariff-period,.pl-tariff-price,.pl-tariff-buy{
-    align-self:start;
-    margin-top:0;
-  }
+  .pl-tariff-row:hover,.pl-tariff-row.is-featured{padding-left:2px;padding-right:2px}
+  .pl-tariff-index{grid-column:1;grid-row:1/4;padding-top:4px}
+  .pl-tariff-name{grid-column:2;grid-row:1;min-width:0}
+  .pl-tariff-name h3{font-size:clamp(14px,4.3vw,19px);gap:5px;margin-bottom:7px}
+  .pl-tariff-title{font-size:inherit}
+  .pl-tariff-badge{font-size:6px;padding:3px 5px;letter-spacing:.03em}
+  .pl-tariff-meta{grid-column:2;grid-row:2;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+  .pl-tariff-specs{font-size:7px;gap:7px;letter-spacing:.02em}
+  .pl-tariff-period label{font-size:7px;margin-bottom:7px}
+  .pl-tariff-period select,.pl-tariff-period>span{font-size:9px}
+  .pl-tariff-price{grid-column:2;grid-row:3;font-size:23px}
+  .pl-tariff-buy{grid-column:3;grid-row:1/4;width:34px;height:34px}
 }
