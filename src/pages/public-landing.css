@@ -352,3 +352,30 @@ html:has(.public-landing){scroll-behavior:smooth}
   .pl-tariff-name h3{display:block;white-space:normal}
   .pl-tariff-specs,.pl-tariff-period{align-self:start;margin-top:0}
 }
+
+
+/* Desktop tariff grid: stable columns, shared top alignment, no featured-row reflow. */
+@media(min-width:1200px){
+  .pl-tariff-row{
+    grid-template-columns:50px minmax(300px,1.65fr) minmax(155px,.9fr) minmax(155px,.9fr) minmax(135px,.7fr) 54px;
+    gap:18px;
+    align-items:start;
+    padding:26px 10px;
+  }
+  .pl-tariff-row:hover,.pl-tariff-row.is-featured{
+    padding-left:10px;
+    padding-right:10px;
+  }
+  .pl-tariff-name h3{
+    display:flex;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:8px;
+    white-space:normal;
+  }
+  .pl-tariff-badge{margin-left:0}
+  .pl-tariff-specs,.pl-tariff-period,.pl-tariff-price,.pl-tariff-buy{
+    align-self:start;
+    margin-top:0;
+  }
+}
