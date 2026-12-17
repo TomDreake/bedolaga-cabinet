@@ -458,4 +458,28 @@ html:has(.public-landing){scroll-behavior:smooth}
 @media(max-width:640px){
   .pl-tariff-title{gap:5px}
   .pl-tariff-period select{height:1.2em;min-height:1.2em;padding:0 16px 0 0}
+
+  /* Reset legacy mobile grid-column rules inherited by nested metadata items. */
+  .pl-tariff-meta{
+    display:grid;
+    grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+    grid-template-rows:auto;
+    align-items:start;
+    gap:10px;
+    width:100%;
+  }
+  .pl-tariff-meta>.pl-tariff-specs,
+  .pl-tariff-meta>.pl-tariff-period{
+    grid-column:auto;
+    grid-row:auto;
+    min-width:0;
+  }
+  .pl-tariff-specs{grid-template-rows:1.2em 1.2em}
+  .pl-tariff-period{grid-template-rows:1.2em 1.2em}
+  .pl-tariff-icon{
+    align-self:center;
+    transform:none;
+    line-height:1;
+    font-size:.9em;
+  }
 }
