@@ -339,3 +339,11 @@ html:has(.public-landing){scroll-behavior:smooth}
 @media(max-width:640px){
   .pl-pricing-head h2{line-height:1.06}
 }
+
+
+/* Align tariff metadata headings and values consistently on desktop. */
+@media(min-width:641px){
+  .pl-tariff-specs{align-self:center;line-height:1.2}
+  .pl-tariff-period{align-self:center}
+  .pl-tariff-period label{line-height:1.2;margin-bottom:8px}
+}
