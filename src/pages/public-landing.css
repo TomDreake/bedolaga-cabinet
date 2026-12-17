@@ -483,3 +483,85 @@ html:has(.public-landing){scroll-behavior:smooth}
     font-size:.9em;
   }
 }
+
+
+/* Final tariff alignment: two metadata columns with identical label/value baselines. */
+.pl-tariff-meta{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  grid-template-rows:auto;
+  align-items:start;
+  min-width:0;
+}
+.pl-tariff-meta>.pl-tariff-specs,
+.pl-tariff-meta>.pl-tariff-period{
+  display:grid;
+  grid-template-rows:16px 24px;
+  grid-auto-flow:row;
+  align-content:start;
+  align-items:center;
+  gap:0;
+  min-width:0;
+  margin:0;
+  padding:0;
+  line-height:1.2;
+}
+.pl-tariff-specs>span:first-child,
+.pl-tariff-period>label{
+  grid-row:1;
+  display:flex;
+  align-items:center;
+  height:16px;
+  min-height:16px;
+  margin:0;
+  padding:0;
+  line-height:16px;
+}
+.pl-tariff-specs>span:last-child,
+.pl-tariff-period>select,
+.pl-tariff-period>span{
+  grid-row:2;
+  display:flex;
+  align-items:center;
+  height:24px;
+  min-height:24px;
+  margin:0;
+  padding-top:0;
+  padding-bottom:0;
+  line-height:24px;
+}
+.pl-tariff-period>select{
+  display:block;
+  box-sizing:border-box;
+  width:100%;
+  max-width:100%;
+  padding-left:0;
+  padding-right:18px;
+}
+.pl-tariff-name h3{display:flex;align-items:center;flex-wrap:nowrap;gap:9px;min-width:0;line-height:1.1}
+.pl-tariff-title{display:inline-flex;align-items:center;gap:8px;min-width:0;line-height:1.1}
+.pl-tariff-icon{display:inline-flex;align-items:center;justify-content:center;align-self:center;flex:0 0 auto;line-height:1;transform:none}
+@media(max-width:950px){
+ .pl-tariff-row{grid-template-columns:34px minmax(150px,1fr) minmax(220px,1.2fr) minmax(85px,.55fr) 42px;gap:10px}
+ .pl-tariff-meta{gap:10px}
+}
+@media(max-width:640px){
+ .pl-tariff-row{
+  grid-template-columns:24px minmax(0,1fr) 34px;
+  grid-template-rows:auto auto auto;
+  align-items:start;
+  gap:10px 8px;
+  padding:20px 2px;
+ }
+ .pl-tariff-index{grid-column:1;grid-row:1/4;padding-top:3px}
+ .pl-tariff-name{grid-column:2;grid-row:1;min-width:0}
+ .pl-tariff-name h3{font-size:clamp(14px,4.3vw,19px);gap:5px;margin:0 0 7px}
+ .pl-tariff-title{gap:5px}
+ .pl-tariff-badge{font-size:6px;padding:3px 5px}
+ .pl-tariff-meta{grid-column:2;grid-row:2;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;width:100%}
+ .pl-tariff-specs,.pl-tariff-period{font-size:7px;letter-spacing:.02em}
+ .pl-tariff-period label{font-size:7px}
+ .pl-tariff-period select,.pl-tariff-period>span{font-size:9px}
+ .pl-tariff-price{grid-column:2;grid-row:3;font-size:23px}
+ .pl-tariff-buy{grid-column:3;grid-row:1/4;width:34px;height:34px}
+}
