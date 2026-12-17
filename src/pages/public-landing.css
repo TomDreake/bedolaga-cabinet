@@ -353,3 +353,10 @@ html:has(.public-landing){scroll-behavior:smooth}
 @media(min-width:641px){
   .pl-pricing-head h2{line-height:1.04}
 }
+
+
+/* Desktop tariff row: keep tariff name on one line and metadata headers level. */
+@media(min-width:641px){
+  .pl-tariff-name h3{white-space:nowrap;display:flex;align-items:center;gap:10px}
+  .pl-tariff-specs,.pl-tariff-period{align-self:start;margin-top:12px}
+}
