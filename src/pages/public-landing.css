@@ -341,22 +341,14 @@ html:has(.public-landing){scroll-behavior:smooth}
 }
 
 
-/* Align tariff metadata headings and values consistently on desktop. */
-@media(min-width:641px){
-  .pl-tariff-specs{align-self:center;line-height:1.2}
-  .pl-tariff-period{align-self:center}
-  .pl-tariff-period label{line-height:1.2;margin-bottom:8px}
-}
-
-
 /* Pricing headline: prevent large desktop display lines from colliding. */
 @media(min-width:641px){
   .pl-pricing-head h2{line-height:1.04}
 }
 
 
-/* Desktop tariff row: keep tariff name on one line and metadata headers level. */
+/* Desktop tariff rows: preserve natural title wrapping and align metadata from the same top edge. */
 @media(min-width:641px){
-  .pl-tariff-name h3{white-space:nowrap;display:flex;align-items:center;gap:10px}
-  .pl-tariff-specs,.pl-tariff-period{align-self:start;margin-top:12px}
+  .pl-tariff-name h3{display:block;white-space:normal}
+  .pl-tariff-specs,.pl-tariff-period{align-self:start;margin-top:0}
 }
