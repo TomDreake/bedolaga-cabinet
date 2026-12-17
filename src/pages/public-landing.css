@@ -566,44 +566,26 @@ html:has(.public-landing){scroll-behavior:smooth}
  .pl-tariff-buy{grid-column:3;grid-row:1/4;width:34px;height:34px}
 }
 
-
-/* Touch devices keep tariff actions square; sticky mobile :hover must not rotate them. */
+/* Center the arrow glyph independently from the square hit area. Keep the original hover rotation. */
+.public-landing .pl-tariff-buy{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  box-sizing:border-box;
+  padding:0;
+  line-height:1;
+  text-align:center;
+  font-family:Arial,sans-serif;
+  font-size:22px;
+}
 @media(max-width:640px){
   .public-landing .pl-tariff-buy{
-    box-sizing:border-box;
-    display:grid;
-    place-items:center;
     width:36px;
-    min-width:36px;
-    max-width:36px;
     height:36px;
+    min-width:36px;
     min-height:36px;
-    max-height:36px;
     padding:0;
-    flex:none;
-    border-radius:0;
-    transform:none;
-    background:transparent;
+    font-size:20px;
     line-height:1;
-    justify-self:end;
-    align-self:start;
-    -webkit-tap-highlight-color:transparent;
-  }
-  .public-landing .pl-tariff-buy:hover,
-  .public-landing .pl-tariff-buy:focus-visible{
-    transform:none;
-    background:transparent;
-    color:var(--accent)!important;
-  }
-  .public-landing .pl-tariff-buy:active{
-    background:rgba(172,147,244,.12);
-    transform:scale(.96);
-  }
-}
-@media(hover:none){
-  .public-landing .pl-tariff-buy:hover{
-    transform:none;
-    background:transparent;
-    color:var(--accent)!important;
   }
 }
